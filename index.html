@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tự Học & Nề Nếp - THPT Mường Bú</title>
+  <style>
+    :root {
+      --primary: #1565c0; --primary-dark: #0d47a1; --primary-light: #e3f2fd;
+      --pink: #d81b60; --success: #2e7d32; --success-bg: #e8f5e9;
+      --danger: #c62828; --danger-bg: #ffebee; --warn: #ef6c00; --warn-bg: #fff3e0;
+      --purple: #6a1b9a; --purple-bg: #f3e5f5; --border: #e0e7ef; --bg: #f4f7fb; --text: #1e293b; --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; }
+    .hidden { display: none !important; }
+    header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.14); }
+    .hdr-title { font-size: 16px; font-weight: 700; }
+    .hdr-sub { font-size: 12px; opacity: 0.92; margin-top: 2px; }
+    .hdr-actions { display: flex; gap: 6px; }
+    .btn-top { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
+    .bnav-btn { border: none; background: transparent; padding: 10px 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; border-top: 3px solid transparent; }
+    .bnav-btn.active { color: var(--primary); border-top-color: var(--primary); background: #f8fbff; }
+    .bnav-badge { background: var(--danger); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 99px; font-weight: 700; }
+    .container { max-width: 1060px; margin: 14px auto; padding: 0 12px; }
+    .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); border: 1px solid var(--border); }
+    .card h2 { font-size: 16px; color: var(--primary-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .card h3 { font-size: 14px; margin-bottom: 8px; color: #334155; }
+    .login-box { max-width: 400px; margin: 56px auto; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: var(--primary); color: #fff; border: none; padding: 10px 15px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-full { width: 100%; margin-top: 10px; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 6px; }
+    .btn-pink { background: var(--pink); } .btn-success { background: var(--success); } .btn-danger { background: var(--danger); } .btn-purple { background: var(--purple); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sub-tab-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .tag-blue { background: var(--primary-light); color: var(--primary-dark); } .tag-green { background: var(--success-bg); color: var(--success); }
+    .tag-red { background: var(--danger-bg); color: var(--danger); } .tag-warn { background: var(--warn-bg); color: var(--warn); } .tag-purple { background: var(--purple-bg); color: var(--purple); }
+    .alert { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; line-height: 1.45; }
+    .alert-info { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #bbdefb; }
+    .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #ffcdd2; cursor: pointer; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; }
+    td.left, th.left { text-align: left; padding-left: 10px; white-space: normal; }
+    .sticky-col { position: sticky; left: 0; background: #fff; z-index: 2; border-right: 1px solid var(--border); min-width: 145px; }
+    th.sticky-col { background: #f8fafc; z-index: 3; }
+    .pts-plus { color: var(--success); font-weight: 700; } .pts-minus { color: var(--danger); font-weight: 700; } .pts-zero { color: #cbd5e1; } .pts-total { font-weight: 800; color: var(--primary-dark); font-size: 14px; }
+    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .status-col { border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .status-col.ok-col { background: #f0fdf4; border-color: #bbf7d0; } .status-col.miss-col { background: #fef2f2; border-color: #fecaca; }
+    .mem-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: #fff; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 6px; font-size: 13px; }
+    .mon-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .mon-box.done { background: #f0fdf4; border-color: #bbf7d0; } .mon-box.rejected { background: #fef2f2; border-color: #fecaca; }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+    .sub-card-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .sub-card-item.is-approved { background: #f0fdf4; border-color: #a5d6a7; } .sub-card-item.is-rejected { background: #fef2f2; border-color: #ef9a9a; }
+    .ai-box { padding: 8px; border-radius: 8px; background: #fff; border: 1px solid #ce93d8; font-size: 12px; line-height: 1.4; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 8px 0; }
+    .check-item { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; cursor: pointer; background: #f8fafc; }
+    .check-item input { width: auto; }
+    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    #loading { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 100; display: flex; align-items: center; justify-content: center; }
+    .spinner { background: #fff; padding: 16px 22px; border-radius: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    #toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; z-index: 110; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #fff; width: 100%; max-width: 440px; border-radius: 12px; padding: 18px; }
+    .log-entry { padding: 5px 0; border-bottom: 1px dashed #e2e8f0; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .log-entry:last-child, .mini-log:last-child { border-bottom: none; }
+    .mini-log { font-size: 12px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; text-align: left; }
+  </style>
+</head>
+<body>
+
+<div id="loading" class="hidden"><div class="spinner" id="loadingText">⏳ Đang đồng bộ...</div></div>
+<div id="toast" class="hidden"></div>
+
+<!-- ĐĂNG NHẬP -->
+<div id="loginView" class="container login-box">
+  <div class="card">
+    <h2 style="justify-content:center; font-size:19px;">🏫 TỰ HỌC & NỀ NẾP - THPT MƯỜNG BÚ</h2>
+    <p style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:14px;">Đăng nhập bằng 4 số cuối Mã HS hoặc <b>gvcn</b></p>
+    <form id="loginForm">
+      <label>Mã học sinh / Tài khoản</label>
+      <input type="text" id="loginUser" placeholder="Ví dụ: 5279 hoặc gvcn" required />
+      <label>Mã PIN / Mật khẩu</label>
+      <input type="password" id="loginPass" placeholder="Mặc định: 123456" required />
+      <button type="submit" class="btn btn-full">Đăng nhập hệ thống</button>
+    </form>
+  </div>
+</div>
+
+<!-- ỨNG DỤNG CHÍNH -->
+<div id="appView" class="hidden">
+  <header>
+    <div>
+      <div class="hdr-title">🏫 TỰ HỌC & NỀ NẾP - THPT MƯỜNG BÚ</div>
+      <div class="hdr-sub" id="hdrSub">Đang tải...</div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-top" onclick="loadData()">🔄 Làm mới</button>
+      <button class="btn-top" onclick="logout()">🚪 Đăng xuất</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="gvcnKnBanner" class="alert alert-danger hidden" onclick="switchNav('tabTaiTruong')"></div>
+
+    <!-- TAB 1: Ở NHÀ -->
+    <section id="tabONha" class="nav-panel">
+      <div class="card" style="max-width:680px; margin:0 auto 14px;">
+        <h2>📚 Bài tập ở nhà hôm nay (<span id="nbNgayLabel"></span> • khóa sổ 22h00)</h2>
+        <div id="btvnInfo" class="alert alert-info"></div>
+        <div id="btvnMonList"></div>
+        <div class="mon-box" style="background:#fff;">
+          <div style="font-size:13px; font-weight:700; margin-bottom:6px;">➕ Nộp thêm môn khác</div>
+          <div class="row-flex">
+            <select id="nbMonExtra" style="flex:1; min-width:130px;"></select>
+            <input type="file" id="nbFileExtra" multiple accept="image/*,.pdf" style="flex:2; min-width:180px;" />
+          </div>
+          <input type="text" id="nbLinkExtra" placeholder="Hoặc dán link bài (tùy chọn)" style="margin-top:6px;" />
+        </div>
+        <button class="btn btn-full" onclick="submitAllBTVN()">📤 Gửi tất cả bài tập đã chọn</button>
+      </div>
+
+      <div class="card" style="max-width:680px; margin:0 auto 14px;">
+        <h2 style="color:var(--pink);">🎙️ Ghi âm đọc sách trực tiếp (2–4 phút • +1đ/ngày)</h2>
+        <button id="btnRecord" class="btn btn-pink btn-full" onclick="toggleRecord()">🔴 Bấm để bắt đầu đọc sách</button>
+        <div id="recStatus" style="font-size:13px; color:var(--muted); text-align:center; margin:8px 0;"></div>
+        <audio id="recPreview" controls class="hidden" style="width:100%; margin-bottom:8px;"></audio>
+        <button id="btnSendRec" class="btn btn-success btn-full hidden" onclick="sendRecordedAudio()">📤 Gửi bản ghi âm vừa đọc</button>
+        <hr style="border:none; border-top:1px dashed var(--border); margin:12px 0;" />
+        <label style="margin-top:0;">Hoặc tải file ghi âm sẵn có / dán link:</label>
+        <input type="file" id="nbFileAudio" accept="audio/*,video/*" />
+        <input type="text" id="nbLinkAudio" placeholder="Hoặc dán link Google Drive..." style="margin-top:6px;" />
+        <button class="btn btn-outline btn-full" onclick="submitOptionalBai('DocSach')">📤 Gửi file/link ghi âm</button>
+      </div>
+
+      <div class="card" style="max-width:680px; margin:0 auto 14px;">
+        <h2>💡 Sản phẩm sáng tạo / Phương pháp học hay (+5đ/tuần)</h2>
+        <label>Tên sản phẩm / Nội dung</label>
+        <input type="text" id="nbTenSangTao" placeholder="Ví dụ: Sơ đồ tư duy chương 2 Toán..." />
+        <label>Chọn ảnh / file sản phẩm</label>
+        <input type="file" id="nbFileSangTao" />
+        <label>Hoặc dán link sản phẩm</label>
+        <input type="text" id="nbLinkSangTao" placeholder="Link Canva, Drive, Video..." />
+        <button class="btn btn-full" onclick="submitOptionalBai('SangTao')">💡 Gửi sản phẩm sáng tạo</button>
+      </div>
+
+      <div class="card" style="max-width:680px; margin:0 auto;">
+        <h3>📎 Bài em đã nộp trong tuần</h3>
+        <div id="mySubmissions" style="font-size:13px; color:var(--muted);">Chưa có bài nộp nào.</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHẤM BÀI TỔ -->
+    <section id="tabChamTo" class="nav-panel hidden">
+      <div class="card" style="background:#f8fbff;">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <b>📅 Ngày kiểm tra & chấm bài:</b>
+            <div style="font-size:12px; color:var(--muted);">Thiếu 1 môn trừ 2đ & mất thưởng Học tập (+10đ). Đủ cả tuần tự cộng +10đ.</div>
+          </div>
+          <input type="date" id="workDatePicker" style="width:auto; min-width:165px;" onchange="onChangeWorkDate(this.value)" />
+        </div>
+        <div id="giaoBaiBox">
+          <details>
+            <summary style="cursor:pointer; font-weight:700; color:var(--primary-dark); font-size:14px;">📝 Cài đặt các môn có BTVN ngày <span id="gbNgay"></span> (Bấm để mở)</summary>
+            <div class="check-grid" id="gbMonGrid"></div>
+            <input type="text" id="gbMonKhac" placeholder="Môn khác (cách nhau bởi dấu phẩy)" />
+            <button class="btn btn-sm btn-full" onclick="saveGiaoBai()">💾 Lưu danh sách môn ngày này</button>
+          </details>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+          <h2 style="margin:0;">👥 Danh sách nộp bài <span id="toTitleLabel"></span> (<span id="memStatusNgay"></span>)</h2>
+          <select id="subFilterTo" style="width:auto;" onchange="onChangeGraderTo()">
+            <option value="0">Cả lớp (5 tổ)</option><option value="1">Tổ 1</option><option value="2">Tổ 2</option>
+            <option value="3">Tổ 3</option><option value="4">Tổ 4</option><option value="5">Tổ 5</option>
+          </select>
+        </div>
+        <div id="toChamNotice" class="alert alert-info"></div>
+        <div class="split-grid">
+          <div class="status-col ok-col">
+            <h3 style="color:var(--success);">✅ Đã nộp đủ bài (<span id="cntDu">0</span>)</h3>
+            <div id="listDaNopDu"></div>
+          </div>
+          <div class="status-col miss-col">
+            <h3 style="color:var(--danger);">⚠️ Chưa nộp đủ bài (<span id="cntThieu">0</span>)</h3>
+            <div id="listChuaNopDu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="submissionsCard">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;">📂 Bài nộp của thành viên (<span id="subListNgay"></span>)</h2>
+          <div class="row-flex">
+            <select id="subFilterStudent" style="width:auto; max-width:210px;" onchange="renderAllSubmissionsForGrader()"></select>
+            <select id="subFilterType" style="width:auto;" onchange="renderAllSubmissionsForGrader()">
+              <option value="ALL">BTVN ngày này + Tuần</option>
+              <option value="WEEK_ALL">📅 Tất cả bài trong Tuần</option>
+              <option value="BTVN">📚 Chỉ BTVN ngày này</option>
+              <option value="DocSach">🎙️ Chỉ Ghi âm (Tuần)</option>
+              <option value="SangTao">💡 Chỉ Sáng tạo (Tuần)</option>
+            </select>
+          </div>
+        </div>
+        <div id="allSubmissionsList" class="sub-grid"></div>
+      </div>
+
+      <div class="card" id="ccGradeCard">
+        <h2>✍️ Ghi nhận điểm Mảng Học tập (<span id="ccNgayLabel"></span>)</h2>
+        <div class="row-flex">
+          <div style="flex:1; min-width:120px;" id="ccToBox"><label>Lọc theo Tổ</label><select id="ccFilterTo" onchange="populateStudentSelect('ccFilterTo','ccSelectHS')"></select></div>
+          <div style="flex:2; min-width:200px;"><label>Họ tên thành viên</label><select id="ccSelectHS"></select></div>
+        </div>
+        <label>Chọn tiêu chí Học tập</label>
+        <select id="ccTieuChi" onchange="syncTieuChi('cc')"></select>
+        <div class="row-flex">
+          <div style="flex:1;"><label>Loại</label><select id="ccLoai"><option value="Cong">Cộng (+)</option><option value="Tru">Trừ (−)</option></select></div>
+          <div style="flex:1;"><label>Điểm</label><input type="number" id="ccSoDiem" min="1" value="2" /></div>
+          <div style="flex:2; min-width:180px;"><label>Lý do</label><input type="text" id="ccLyDo" /></div>
+        </div>
+        <button class="btn btn-success btn-full" onclick="submitChamDiem('cc', 'HocTap')">✅ Xác nhận ghi điểm Học tập</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: TẠI TRƯỜNG & TRANG ADMIN GVCN -->
+    <section id="tabTaiTruong" class="nav-panel hidden">
+      <div class="card" id="ttGradeCard">
+        <h2>🏫 Ghi nhận Mảng Nề nếp & Chuyên cần (<span id="ttNgayLabel"></span>)</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Không vi phạm nề nếp, không nghỉ học trong tuần tự cộng <b>+10đ thưởng Nề nếp</b> cuối tuần.</p>
+        <div class="row-flex">
+          <div style="flex:1; min-width:120px;" id="ttToBox"><label>Lọc theo Tổ</label><select id="ttFilterTo" onchange="populateStudentSelect('ttFilterTo','ttSelectHS')"></select></div>
+          <div style="flex:2; min-width:200px;"><label>Họ tên học sinh</label><select id="ttSelectHS"></select></div>
+        </div>
+        <label>Chọn tiêu chí Nề nếp / Chuyên cần / Phong trào</label>
+        <select id="ttTieuChi" onchange="syncTieuChi('tt')"></select>
+        <div class="row-flex">
+          <div style="flex:1;"><label>Loại</label><select id="ttLoai"><option value="Cong">Cộng (+)</option><option value="Tru">Trừ (−)</option></select></div>
+          <div style="flex:1;"><label>Điểm</label><input type="number" id="ttSoDiem" min="1" value="5" /></div>
+          <div style="flex:2; min-width:180px;"><label>Lý do chi tiết</label><input type="text" id="ttLyDo" /></div>
+        </div>
+        <button class="btn btn-full" onclick="submitChamDiem('tt', 'NeNep')">✅ Ghi nhận điểm Nề nếp</button>
+      </div>
+
+      <div id="gvcnAdminZone" class="hidden">
+        <div class="card" style="border-top:4px solid var(--primary);">
+          <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+            <h2 style="margin:0;">👩‍🏫 Trang Admin GVCN — Toàn lớp theo 2 mảng</h2>
+            <div class="row-flex">
+              <select id="adminSelectTuan" style="width:auto;" onchange="onChangeTuan(this.value)"></select>
+              <select id="adminFilterTo" style="width:auto;" onchange="renderGvcn2Mang()">
+                <option value="0">Cả lớp (48 HS)</option><option value="1">Tổ 1</option><option value="2">Tổ 2</option>
+                <option value="3">Tổ 3</option><option value="4">Tổ 4</option><option value="5">Tổ 5</option>
+              </select>
+            </div>
+          </div>
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-adm="admHocTap" onclick="switchAdminMang('admHocTap')">📘 Mảng Học tập (48 HS)</button>
+            <button class="sub-tab-btn" data-adm="admNeNep" onclick="switchAdminMang('admNeNep')">🏫 Mảng Nề nếp (48 HS)</button>
+          </div>
+          <div id="admHocTap" class="adm-panel table-wrap">
+            <table>
+              <thead><tr><th>STT</th><th class="left sticky-col">Họ và tên (Tổ)</th><th class="left">Ngày • Điểm cộng • Điểm trừ • Lý do</th><th>Thưởng tuần</th><th>Tổng HT</th></tr></thead>
+              <tbody id="admHocTapBody"></tbody>
+            </table>
+          </div>
+          <div id="admNeNep" class="adm-panel table-wrap hidden">
+            <table>
+              <thead><tr><th>STT</th><th class="left sticky-col">Họ và tên (Tổ)</th><th class="left">Ngày • Điểm cộng • Điểm trừ • Lý do</th><th>Thưởng tuần</th><th>Tổng NN</th></tr></thead>
+              <tbody id="admNeNepBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--danger);">
+          <h2 style="color:var(--danger);">🚨 Báo cáo bài làm bằng AI / Chép trên mạng</h2>
+          <div id="aiReportList"></div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--warn);">
+          <h2 style="color:var(--warn);">⚖️ Khiếu nại điểm chờ GVCN chấm lại</h2>
+          <div id="knList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BẢNG VÀNG -->
+    <section id="tabBangVang" class="nav-panel hidden">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-sub="subTuan" onclick="switchSubTab('subTuan')">🏆 Bảng vàng Tuần</button>
+        <button class="sub-tab-btn" data-sub="subNhatKy" onclick="switchSubTab('subNhatKy')">📋 Nhật ký cá nhân</button>
+        <button class="sub-tab-btn" data-sub="subNam" onclick="switchSubTab('subNam')">📊 Tổng hợp Tháng & Năm</button>
+      </div>
+
+      <div id="subTuan" class="sub-panel card">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;">🏆 Bảng vàng <span id="bvTuanLabel"></span></h2>
+          <div class="row-flex">
+            <select id="bvSelectTuan" style="width:auto;" onchange="onChangeTuan(this.value)"></select>
+            <select id="bvFilterTo" style="width:auto;" onchange="renderBangVang()">
+              <option value="0">Cả lớp (5 tổ)</option><option value="1">Tổ 1</option><option value="2">Tổ 2</option>
+              <option value="3">Tổ 3</option><option value="4">Tổ 4</option><option value="5">Tổ 5</option>
+            </select>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Tổng tuần = <b>100đ gốc</b> + <b>10đ Học tập</b> + <b>10đ Nề nếp</b> + Cộng − Trừ.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hạng</th><th class="left sticky-col">Họ và tên</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>Thưởng tuần</th><th>Tổng tuần</th></tr></thead>
+            <tbody id="bvBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="subNhatKy" class="sub-panel card hidden">
+        <h2>📋 Nhật ký điểm cá nhân (Ngày & Tuần)</h2>
+        <div class="row-flex" style="margin-bottom:10px;">
+          <select id="nkSelectTuan" style="width:auto;" onchange="onChangeTuan(this.value)"></select>
+          <select id="nkFilterDay" style="width:auto;" onchange="renderNhatKy()">
+            <option value="ALL">Cả tuần (T2–T7)</option>
+            <option value="T2">Thứ 2</option><option value="T3">Thứ 3</option><option value="T4">Thứ 4</option>
+            <option value="T5">Thứ 5</option><option value="T6">Thứ 6</option><option value="T7">Thứ 7</option>
+          </select>
+        </div>
+        <div id="nkSelectorBox" class="row-flex hidden" style="margin-bottom:10px;">
+          <select id="nkFilterTo" style="flex:1; min-width:120px;" onchange="populateNkStudentSelect()">
+            <option value="0">Tất cả tổ</option><option value="1">Tổ 1</option><option value="2">Tổ 2</option>
+            <option value="3">Tổ 3</option><option value="4">Tổ 4</option><option value="5">Tổ 5</option>
+          </select>
+          <select id="nkSelectHS" style="flex:2; min-width:180px;" onchange="renderNhatKy()"></select>
+        </div>
+        <div id="nkHeaderInfo" class="alert alert-info"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:75px;">Thứ</th><th class="left">Chi tiết Cộng/Trừ, Lý do & Người chấm</th></tr></thead>
+            <tbody id="nkBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="subNam" class="sub-panel card hidden">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;">📊 Tổng hợp Tháng (T9–T5), HK1, HK2 & Cả năm</h2>
+          <select id="thFilterTo" style="width:auto;" onchange="renderTongHopNam()">
+            <option value="0">Cả lớp (5 tổ)</option><option value="1">Tổ 1</option><option value="2">Tổ 2</option>
+            <option value="3">Tổ 3</option><option value="4">Tổ 4</option><option value="5">Tổ 5</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng</th><th class="left sticky-col">Họ và tên</th>
+                <th>T9</th><th>T10</th><th>T11</th><th>T12</th><th style="background:#eff6ff;color:#1e40af;">HK1</th>
+                <th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th style="background:#eff6ff;color:#1e40af;">HK2</th>
+                <th style="background:#e8f5e9;color:#2e7d32;">Cả năm</th>
+              </tr>
+            </thead>
+            <tbody id="thBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-nav="tabONha" onclick="switchNav('tabONha')">🏠 Ở nhà</button>
+    <button class="bnav-btn" data-nav="tabChamTo" onclick="switchNav('tabChamTo')">✅ Chấm bài Tổ</button>
+    <button class="bnav-btn" data-nav="tabTaiTruong" onclick="switchNav('tabTaiTruong')">🏫 Tại trường <span id="ttBadge" class="bnav-badge hidden">0</span></button>
+    <button class="bnav-btn" data-nav="tabBangVang" onclick="switchNav('tabBangVang')">🏆 Bảng vàng</button>
+  </nav>
+</div>
+
+<!-- MODAL KHIẾU NẠI -->
+<div id="knModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <h3 style="color:var(--danger); margin-bottom:6px;">🚩 Gửi khiếu nại lên GVCN</h3>
+    <p id="knModalInfo" style="font-size:13px; color:var(--muted); margin-bottom:8px;"></p>
+    <textarea id="knModalText" rows="3" placeholder="Trình bày lý do em cho rằng bị chấm nhầm..."></textarea>
+    <div class="row-flex" style="margin-top:12px; justify-content:flex-end;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('knModal')">Hủy</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmSendKn()">Gửi GVCN</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOẠI BÀI -->
+<div id="rejectModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <h3 style="color:var(--danger); margin-bottom:6px;">🚫 Loại bỏ bài & Báo cáo GVCN</h3>
+    <p id="rejectModalInfo" style="font-size:13px; color:var(--muted); margin-bottom:8px;"></p>
+    <label>Lý do loại bỏ</label>
+    <select id="rejectReason">
+      <option value="Sản phẩm làm bằng AI">Sản phẩm làm bằng AI</option>
+      <option value="Ghi âm dùng giọng đọc AI">Ghi âm dùng giọng đọc AI</option>
+      <option value="Bài tập chép y chang trên mạng">Bài tập chép y chang trên mạng</option>
+      <option value="Sao chép bài bạn">Sao chép bài bạn</option>
+    </select>
+    <label>Ghi chú thêm cho GVCN</label>
+    <textarea id="rejectNote" rows="2" placeholder="Nhập ghi chú (nếu có)..."></textarea>
+    <div class="row-flex" style="margin-top:12px; justify-content:flex-end;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('rejectModal')">Hủy</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmRejectBai()">🚫 Loại bỏ & Báo GVCN</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyf6PYckF6JUnU5IxvjwTlJdPxLyWoQ-jegpWhKPpFKTeexmr80A8f55TLRC-mXMs5V/exec';
+  const MON_HOC_MAC_DINH = ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lí', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lí', 'Tin học', 'GDKT&PL', 'GDĐP', 'Công nghệ'];
+  let currentUser = null, appData = null, selectedTuan = null, selectedIsoDate = null, activeKnLogId = null, activeRejectBaiId = null;
+  const aiCache = {};
+  let mediaRecorder = null, audioChunks = [], recordedBlob = null;
+
+  function showLoading(s, t) { document.getElementById('loadingText').textContent = t || '⏳ Đang đồng bộ...'; document.getElementById('loading').classList.toggle('hidden', !s); }
+  function toast(m) { const e = document.getElementById('toast'); e.textContent = m; e.classList.remove('hidden'); setTimeout(() => e.classList.add('hidden'), 3000); }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  function isBaiRejected(t) { const s = String(t || ''); return s.startsWith('Báo cáo GVCN:') || s.startsWith('Đã loại bỏ'); }
+  function cleanLyDo(s) { return String(s || '').replace(/^\[(HT|NN)\]\s*/i, ''); }
+
+  async function apiPost(payload, msg) {
+    showLoading(true, msg);
+    try {
+      const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      return await r.json();
+    } catch (e) { return { ok: false, msg: 'Lỗi kết nối: ' + e.message }; }
+    finally { showLoading(false); }
+  }
+
+  window.onload = () => {
+    let opts = ''; for (let w = 1; w <= 35; w++) opts += `<option value="${w}">Tuần ${w}</option>`;
+    ['bvSelectTuan', 'nkSelectTuan', 'adminSelectTuan'].forEach(id => document.getElementById(id).innerHTML = opts);
+    document.getElementById('nbMonExtra').innerHTML = MON_HOC_MAC_DINH.map(m => `<option value="${m}">${m}</option>`).join('');
+    const toOpts = '<option value="0">Tất cả 5 tổ</option>' + [1,2,3,4,5].map(t => `<option value="${t}">Tổ ${t}</option>`).join('');
+    document.getElementById('ccFilterTo').innerHTML = toOpts;
+    document.getElementById('ttFilterTo').innerHTML = toOpts;
+    const saved = localStorage.getItem('thidua_user');
+    if (saved) { currentUser = JSON.parse(saved); enterApp(); }
+  };
+
+  document.getElementById('loginForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const res = await apiPost({ action: 'login', maHS: document.getElementById('loginUser').value.trim(), matKhau: document.getElementById('loginPass').value.trim() }, '⏳ Đang đăng nhập...');
+    if (res.ok) { currentUser = res.user; localStorage.setItem('thidua_user', JSON.stringify(currentUser)); enterApp(); }
+    else alert(res.msg || 'Đăng nhập thất bại!');
+  };
+
+  function logout() { localStorage.removeItem('thidua_user'); location.reload(); }
+
+  function enterApp() {
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('appView').classList.remove('hidden');
+    let sub = `${currentUser.hoTen} • ${currentUser.chucVu || currentUser.vaiTro}`;
+    if (currentUser.to > 0) sub = `${currentUser.hoTen} (Tổ ${currentUser.to}) • ${currentUser.chucVu || currentUser.vaiTro}`;
+    document.getElementById('hdrSub').textContent = sub;
+
+    const isCanBo = ['GVCN', 'ToTruong', 'LopPho', 'BiThu'].includes(currentUser.vaiTro);
+    document.getElementById('nkSelectorBox').classList.toggle('hidden', !isCanBo);
+    document.getElementById('gvcnAdminZone').classList.toggle('hidden', currentUser.vaiTro !== 'GVCN');
+    document.getElementById('ccGradeCard').classList.toggle('hidden', !isCanBo);
+    document.getElementById('ttGradeCard').classList.toggle('hidden', !isCanBo);
+    document.getElementById('giaoBaiBox').classList.toggle('hidden', !['GVCN', 'ToTruong', 'LopPho'].includes(currentUser.vaiTro));
+    switchNav(currentUser.vaiTro === 'GVCN' ? 'tabTaiTruong' : 'tabONha');
+    loadData();
+  }
+
+  function switchNav(id) {
+    document.querySelectorAll('.nav-panel').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelector(`.bnav-btn[data-nav="${id}"]`)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchSubTab(id) {
+    document.querySelectorAll('.sub-panel').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('#tabBangVang .sub-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelector(`.sub-tab-btn[data-sub="${id}"]`).classList.add('active');
+  }
+  function switchAdminMang(id) {
+    document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('#gvcnAdminZone .sub-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelector(`.sub-tab-btn[data-adm="${id}"]`).classList.add('active');
+  }
+  function onChangeTuan(t) { selectedTuan = Number(t); loadData(); }
+  function onChangeWorkDate(iso) { selectedIsoDate = iso; loadData(); }
+
+  async function loadData() {
+    const res = await apiPost({ action: 'getInitData', tuan: selectedTuan, isoDate: selectedIsoDate });
+    if (!res.ok) { toast(res.msg); return; }
+    appData = res; selectedTuan = appData.selTuan; selectedIsoDate = appData.selDateInfo.isoDate;
+    ['bvSelectTuan', 'nkSelectTuan', 'adminSelectTuan'].forEach(id => document.getElementById(id).value = selectedTuan);
+    document.getElementById('workDatePicker').value = selectedIsoDate;
+    renderNopBai(); initChamToVaTaiTruong(); renderBangVang(); renderTongHopNam(); initNhatKy();
+    if (currentUser.vaiTro === 'GVCN') renderGvcnAdmin();
+  }
+
+  // TAB 1: Ở NHÀ
+  function renderNopBai() {
+    const todayStr = appData.homNay.ngay;
+    document.getElementById('nbNgayLabel').textContent = todayStr;
+    const mons = appData.lichHomNay.monHoc || [];
+    const myToday = appData.baiNopTuan.filter(b => b.maHS === currentUser.maHS && b.ngay === todayStr && b.loaiBai === 'BTVN');
+    if (!mons.length) {
+      document.getElementById('btvnInfo').innerHTML = `Hôm nay (${todayStr}) chưa cài lịch môn BTVN. Em có thể chọn môn ở mục <b>Nộp thêm môn khác</b>.`;
+      document.getElementById('btvnMonList').innerHTML = '';
+    } else {
+      const okCnt = mons.filter(m => myToday.some(s => s.monHoc === m && !isBaiRejected(s.trangThai))).length;
+      document.getElementById('btvnInfo').innerHTML = `<b>Môn BTVN hôm nay:</b> ${mons.join(', ')} • Tiến độ: <b>${okCnt}/${mons.length} môn</b>.`;
+      document.getElementById('btvnMonList').innerHTML = mons.map(m => {
+        const subs = myToday.filter(s => s.monHoc === m), valid = subs.filter(s => !isBaiRejected(s.trangThai));
+        const cls = valid.length ? 'done' : (subs.length ? 'rejected' : '');
+        const badge = valid.length ? `<span class="tag tag-green">✅ Đã nộp (${valid.length})</span>` : (subs.length ? '<span class="tag tag-red">🚫 Bị loại</span>' : '<span class="tag tag-red">⏳ Chưa nộp</span>');
+        const links = subs.map((s, i) => `<div style="font-size:12px;margin-bottom:4px;">${s.linkFile ? `<a href="${s.linkFile}" target="_blank">📎 File ${i+1}</a>` : ''} <i>(${s.trangThai})</i></div>`).join('');
+        return `<div class="mon-box ${cls}"><div class="row-flex" style="justify-content:space-between;margin-bottom:6px;"><b>📘 Môn ${m}</b>${badge}</div>${links}<input type="file" class="btvn-file-input" data-mon="${m}" multiple accept="image/*,.pdf" /><input type="text" class="btvn-link-input" data-mon="${m}" placeholder="Hoặc dán link bài môn ${m}" style="margin-top:6px;" /></div>`;
+      }).join('');
+    }
+    const myWeek = appData.baiNopTuan.filter(b => b.maHS === currentUser.maHS);
+    document.getElementById('mySubmissions').innerHTML = !myWeek.length ? 'Tuần này chưa nộp bài nào.'
+      : [...myWeek].reverse().map(b => `<div style="padding:5px 0;border-bottom:1px dashed var(--border);"><b>${b.ngay}</b> • <span class="tag tag-blue">${b.loaiBai}</span> <b>${b.monHoc}</b> — ${b.linkFile ? `<a href="${b.linkFile}" target="_blank">Xem bài</a>` : ''} <span class="tag ${isBaiRejected(b.trangThai)?'tag-red':'tag-green'}">${b.trangThai}</span></div>`).join('');
+  }
+
+  async function toggleRecord() {
+    const btn = document.getElementById('btnRecord'), st = document.getElementById('recStatus');
+    if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); btn.textContent = '🔴 Bấm để ghi âm lại'; st.textContent = '✅ Đã dừng ghi âm. Bấm Gửi bên dưới!'; return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = []; mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        recordedBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        const pv = document.getElementById('recPreview'); pv.src = URL.createObjectURL(recordedBlob); pv.classList.remove('hidden');
+        document.getElementById('btnSendRec').classList.remove('hidden'); stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start(); btn.textContent = '⏹️ Đang ghi âm... Bấm để dừng'; st.textContent = '🎙️ Em hãy đọc sách rõ ràng (2–4 phút)...';
+    } catch (e) { alert('Chưa cấp quyền Micro. Em có thể tải file ghi âm ở ô bên dưới!'); }
+  }
+
+  function sendRecordedAudio() {
+    if (!recordedBlob) return;
+    const r = new FileReader();
+    r.onloadend = async () => {
+      const res = await apiPost({ action: 'nopBai', maHS: currentUser.maHS, loaiBai: 'DocSach', monHoc: 'Đọc sách', linkText: '', fileData: r.result.split(',')[1], fileName: 'DocSach.webm', mimeType: 'audio/webm' }, '⏳ Đang gửi ghi âm...');
+      if (res.ok) { recordedBlob = null; document.getElementById('recPreview').classList.add('hidden'); document.getElementById('btnSendRec').classList.add('hidden'); document.getElementById('recStatus').textContent = ''; toast('✅ Đã gửi ghi âm!'); loadData(); } else alert(res.msg);
+    };
+    r.readAsDataURL(recordedBlob);
+  }
+
+  function readFileAsBase64(f) {
+    return new Promise((res, rej) => {
+      if (f.size > 8 * 1024 * 1024) return rej(`File "${f.name}" > 8MB!`);
+      const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = () => rej('Lỗi đọc file!'); r.readAsDataURL(f);
+    });
+  }
+
+  async function submitAllBTVN() {
+    const q = [];
+    document.querySelectorAll('.btvn-file-input').forEach(inp => {
+      const m = inp.dataset.mon, fs = Array.from(inp.files || []), lk = (document.querySelector(`.btvn-link-input[data-mon="${m}"]`)?.value || '').trim();
+      if (fs.length) fs.forEach(f => q.push({ monHoc: m, file: f, linkText: '' })); else if (lk) q.push({ monHoc: m, file: null, linkText: lk });
+    });
+    const exM = document.getElementById('nbMonExtra').value, exF = Array.from(document.getElementById('nbFileExtra').files || []), exL = document.getElementById('nbLinkExtra').value.trim();
+    if (exF.length) exF.forEach(f => q.push({ monHoc: exM, file: f, linkText: '' })); else if (exL) q.push({ monHoc: exM, file: null, linkText: exL });
+    if (!q.length) { alert('Em chưa chọn ảnh/file hoặc dán link nào!'); return; }
+    let ok = 0;
+    for (let i = 0; i < q.length; i++) {
+      let fd = '', fn = '', mt = '';
+      if (q[i].file) { try { fd = await readFileAsBase64(q[i].file); fn = q[i].file.name; mt = q[i].file.type || 'application/octet-stream'; } catch (e) { alert(e); continue; } }
+      const r = await apiPost({ action: 'nopBai', maHS: currentUser.maHS, loaiBai: 'BTVN', monHoc: q[i].monHoc, linkText: q[i].linkText, fileData: fd, fileName: fn, mimeType: mt }, `⏳ Đang gửi ${q[i].monHoc} (${i+1}/${q.length})...`);
+      if (r.ok) ok++;
+    }
+    document.getElementById('nbFileExtra').value = ''; document.getElementById('nbLinkExtra').value = '';
+    toast(`✅ Đã gửi ${ok}/${q.length} bài tập!`); loadData();
+  }
+
+  async function submitOptionalBai(loaiBai) {
+    const isA = loaiBai === 'DocSach';
+    const mon = isA ? 'Đọc sách' : (document.getElementById('nbTenSangTao').value.trim() || 'Sản phẩm sáng tạo');
+    const inp = document.getElementById(isA ? 'nbFileAudio' : 'nbFileSangTao'), lk = document.getElementById(isA ? 'nbLinkAudio' : 'nbLinkSangTao').value.trim();
+    let fd = '', fn = '', mt = '';
+    if (inp.files.length) { try { const f = inp.files[0]; fd = await readFileAsBase64(f); fn = f.name; mt = f.type; } catch (e) { alert(e); return; } }
+    else if (!lk) { alert('Vui lòng chọn file hoặc dán link!'); return; }
+    const r = await apiPost({ action: 'nopBai', maHS: currentUser.maHS, loaiBai, monHoc: mon, linkText: lk, fileData: fd, fileName: fn, mimeType: mt });
+    if (r.ok) { inp.value = ''; toast('✅ ' + r.msg); loadData(); } else alert(r.msg);
+  }
+
+  // TAB 2 & 3: CHẤM BÀI TỔ & TẠI TRƯỜNG
+  function getActiveGraderTo() { return (currentUser.vaiTro === 'ToTruong' || currentUser.vaiTro === 'HS') ? currentUser.to : Number(document.getElementById('subFilterTo').value); }
+  function onChangeGraderTo() { populateSubFilterStudent(); renderSplitSubmitLists(); renderAllSubmissionsForGrader(); }
+
+  function initChamToVaTaiTruong() {
+    const ngayStr = appData.selDateInfo.ngay;
+    document.getElementById('gbNgay').textContent = ngayStr;
+    document.getElementById('memStatusNgay').textContent = ngayStr;
+    document.getElementById('subListNgay').textContent = `${ngayStr} • Tuần ${appData.selDateInfo.tuan}`;
+    document.getElementById('ccNgayLabel').textContent = `${appData.selDateInfo.thu} - ${ngayStr}`;
+    document.getElementById('ttNgayLabel').textContent = `${appData.selDateInfo.thu} - ${ngayStr}`;
+    const activeMons = appData.lichNgay.monHoc || [];
+    document.getElementById('gbMonGrid').innerHTML = MON_HOC_MAC_DINH.map(m => `<label class="check-item"><input type="checkbox" class="gb-chk" value="${m}" ${activeMons.includes(m)?'checked':''}> ${m}</label>`).join('');
+
+    const notice = document.getElementById('toChamNotice');
+    if (currentUser.vaiTro === 'ToTruong') {
+      document.getElementById('toTitleLabel').textContent = `Tổ ${currentUser.to}`;
+      notice.innerHTML = `📋 <b>Tổ ${currentUser.to} tự chấm:</b> Chỉ hiện họ tên thành viên Tổ ${currentUser.to}. Bấm <b>⚡ Trừ</b> nếu thiếu bài.`;
+      document.getElementById('subFilterTo').value = String(currentUser.to); document.getElementById('subFilterTo').classList.add('hidden');
+      document.getElementById('ccFilterTo').value = String(currentUser.to); document.getElementById('ccToBox').classList.add('hidden');
+      document.getElementById('ttFilterTo').value = String(currentUser.to); document.getElementById('ttToBox').classList.add('hidden');
+    } else if (currentUser.vaiTro === 'HS') {
+      document.getElementById('toTitleLabel').textContent = `Tổ ${currentUser.to}`;
+      notice.innerHTML = `👀 Tiến độ nộp bài của thành viên <b>Tổ ${currentUser.to}</b>.`;
+      document.getElementById('subFilterTo').value = String(currentUser.to); document.getElementById('subFilterTo').classList.add('hidden');
+    } else {
+      document.getElementById('toTitleLabel').textContent = '';
+      notice.innerHTML = `Đang xem với quyền <b>${currentUser.chucVu || currentUser.vaiTro}</b>.`;
+      document.getElementById('subFilterTo').classList.remove('hidden');
+      document.getElementById('ccToBox').classList.remove('hidden'); document.getElementById('ttToBox').classList.remove('hidden');
+    }
+
+    populateSubFilterStudent(); renderSplitSubmitLists(); renderAllSubmissionsForGrader();
+    populateStudentSelect('ccFilterTo', 'ccSelectHS'); populateStudentSelect('ttFilterTo', 'ttSelectHS');
+    const homeTC = appData.tieuChi.filter(t => ['HT02','HT03','HT04','HT05','HT06','HT07'].includes(t.maTC));
+    const schoolTC = appData.tieuChi.filter(t => !['HT01','HT02','HT03','HT04','HT05','HT06','HT07'].includes(t.maTC));
+    document.getElementById('ccTieuChi').innerHTML = homeTC.map(tc => `<option value="${tc.maTC}">${tc.loai==='Cong'?'+':'-'}${tc.diem}đ • ${tc.ten}</option>`).join('');
+    const groups = {}; schoolTC.forEach(tc => { if (!groups[tc.nhom]) groups[tc.nhom] = []; groups[tc.nhom].push(tc); });
+    document.getElementById('ttTieuChi').innerHTML = Object.keys(groups).map(g => `<optgroup label="${g}">${groups[g].map(tc => `<option value="${tc.maTC}">${tc.loai==='Cong'?'+':'-'}${tc.diem}đ • ${tc.ten}</option>`).join('')}</optgroup>`).join('');
+    syncTieuChi('cc'); syncTieuChi('tt');
+  }
+
+  function populateSubFilterStudent() {
+    const to = getActiveGraderTo(), list = to === 0 ? appData.dsLop : appData.dsLop.filter(x => x.to === to);
+    const sel = document.getElementById('subFilterStudent'), prev = sel.value;
+    sel.innerHTML = `<option value="ALL">Tất cả thành viên (${list.length})</option>` + list.map(hs => `<option value="${hs.maHS}">${hs.hoTen}</option>`).join('');
+    if (prev && (prev === 'ALL' || list.some(x => x.maHS === prev))) sel.value = prev;
+  }
+
+  function renderSplitSubmitLists() {
+    const to = getActiveGraderTo(), members = to === 0 ? appData.dsLop : appData.dsLop.filter(x => x.to === to);
+    const ngayStr = appData.selDateInfo.ngay, reqMons = appData.lichNgay.monHoc || [];
+    const isCanBo = ['GVCN', 'ToTruong', 'LopPho', 'BiThu'].includes(currentUser.vaiTro);
+    const du = [], thieu = [];
+    members.forEach(hs => {
+      const valid = appData.baiNopTuan.filter(b => b.maHS === hs.maHS && b.loaiBai === 'BTVN' && b.ngay === ngayStr && !isBaiRejected(b.trangThai));
+      const mons = [...new Set(valid.map(b => b.monHoc))];
+      if (reqMons.length) {
+        const miss = reqMons.filter(m => !mons.includes(m));
+        if (!miss.length) du.push({ hs, info: `Đủ ${reqMons.length}/${reqMons.length} môn` });
+        else thieu.push({ hs, missCnt: miss.length, miss, info: `Nộp ${mons.length}/${reqMons.length} • Thiếu: ${miss.join(', ')}` });
+      } else {
+        if (mons.length) du.push({ hs, info: `Đã nộp ${mons.length} môn (${mons.join(', ')})` });
+        else thieu.push({ hs, missCnt: 1, miss: ['BTVN'], info: 'Chưa nộp bài nào' });
+      }
+    });
+    document.getElementById('cntDu').textContent = du.length; document.getElementById('cntThieu').textContent = thieu.length;
+    document.getElementById('listDaNopDu').innerHTML = !du.length ? '<div style="font-size:12px;color:var(--muted);">Chưa có ai nộp đủ.</div>'
+      : du.map(it => `<div class="mem-item"><div><b>${it.hs.hoTen}</b><div style="font-size:11.5px;color:var(--success);">${it.info}</div></div><button class="btn btn-outline btn-sm" onclick="filterAndViewStudent('${it.hs.maHS}')">📂 Xem</button></div>`).join('');
+    document.getElementById('listChuaNopDu').innerHTML = !thieu.length ? '<div style="font-size:12px;color:var(--success);">🎉 100% đã nộp đủ!</div>'
+      : thieu.map(it => {
+          const pts = it.missCnt * 2, ld = `Thiếu ${it.missCnt} môn BTVN (${it.miss.join(', ')})`;
+          return `<div class="mem-item"><div><b>${it.hs.hoTen}</b><div style="font-size:11.5px;color:var(--danger);">${it.info}</div></div><div class="row-flex"><button class="btn btn-outline btn-sm" onclick="filterAndViewStudent('${it.hs.maHS}')">📂 Xem</button>${isCanBo ? `<button class="btn btn-danger btn-sm" onclick="quickPenalizeMissing('${it.hs.maHS}',${pts},'${ld.replace(/'/g,"\\'")}')">⚡ Trừ -${pts}đ</button>` : ''}</div></div>`;
+        }).join('');
+  }
+
+  async function quickPenalizeMissing(maHS, soDiem, lyDo) {
+    const hs = appData.dsLop.find(x => x.maHS === maHS); if (!hs) return;
+    if (!confirm(`Trừ -${soDiem}đ cho ${hs.hoTen}?\nLý do: ${lyDo}\n(Cuối tuần sẽ không được +10đ thưởng Học tập)`)) return;
+    const r = await apiPost({ action: 'chamDiem', isoDate: selectedIsoDate, maHS: hs.maHS, hoTen: hs.hoTen, loai: 'Tru', soDiem, lyDo, mang: 'HocTap', nguoiCham: currentUser.hoTen });
+    if (r.ok) { toast(`✅ Đã trừ -${soDiem}đ!`); loadData(); } else alert(r.msg);
+  }
+  function filterAndViewStudent(maHS) { document.getElementById('subFilterStudent').value = maHS; renderAllSubmissionsForGrader(); document.getElementById('submissionsCard').scrollIntoView({ behavior: 'smooth' }); }
+  function populateStudentSelect(fId, sId) {
+    const isTT = currentUser.vaiTro === 'ToTruong', to = isTT ? currentUser.to : Number(document.getElementById(fId).value);
+    const list = to === 0 ? appData.dsLop : appData.dsLop.filter(x => x.to === to);
+    document.getElementById(sId).innerHTML = list.map(hs => `<option value="${hs.maHS}">${isTT ? hs.hoTen : 'Tổ ' + hs.to + ' - ' + hs.hoTen}</option>`).join('');
+  }
+  function syncTieuChi(p) {
+    const tc = appData.tieuChi.find(x => x.maTC === document.getElementById(p + 'TieuChi').value); if (!tc) return;
+    document.getElementById(p + 'Loai').value = tc.loai; document.getElementById(p + 'SoDiem').value = tc.diem; document.getElementById(p + 'LyDo').value = tc.ten;
+  }
+
+  function renderAllSubmissionsForGrader() {
+    const ngayStr = appData.selDateInfo.ngay, tuanSel = appData.selDateInfo.tuan, to = getActiveGraderTo();
+    const stu = document.getElementById('subFilterStudent').value, tp = document.getElementById('subFilterType').value;
+    const hsMap = {}; appData.dsLop.forEach(h => hsMap[h.maHS] = h);
+    const list = appData.baiNopTuan.filter(b => {
+      const hs = hsMap[b.maHS]; if (!hs) return false;
+      if (to !== 0 && hs.to !== to) return false;
+      if (stu !== 'ALL' && b.maHS !== stu) return false;
+      if (tp === 'WEEK_ALL') return b.tuan === tuanSel;
+      if (tp === 'BTVN') return b.loaiBai === 'BTVN' && b.ngay === ngayStr;
+      if (tp === 'DocSach') return b.loaiBai === 'DocSach' && b.tuan === tuanSel;
+      if (tp === 'SangTao') return b.loaiBai === 'SangTao' && b.tuan === tuanSel;
+      return b.loaiBai === 'BTVN' ? b.ngay === ngayStr : b.tuan === tuanSel;
+    });
+    const box = document.getElementById('allSubmissionsList');
+    if (!list.length) { box.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:12px;font-size:13px;">Chưa có bài nộp cho ngày ${ngayStr}. Chọn <b>"📅 Tất cả bài trong Tuần"</b> để xem các ngày trước.</div>`; return; }
+    const ic = { BTVN: '📚 BTVN', DocSach: '🎙️ Ghi âm', SangTao: '💡 Sáng tạo' };
+    const isCB = ['GVCN', 'ToTruong', 'LopPho', 'BiThu'].includes(currentUser.vaiTro);
+    box.innerHTML = [...list].reverse().map(b => {
+      const hs = hsMap[b.maHS], rej = isBaiRejected(b.trangThai), appr = String(b.trangThai||'').startsWith('Đã duyệt'), ai = aiCache[b.id];
+      const aiH = ai ? `<div class="ai-box"><b>🤖 AI:</b> <span class="tag ${ai.mucDo==='Cao'?'tag-red':(ai.mucDo==='Trung bình'?'tag-warn':'tag-green')}">${ai.mucDo}</span> — ${ai.ketLuan}<div style="color:#475569;margin-top:3px;white-space:pre-line;">${ai.chiTiet}</div></div>` : '';
+      return `<div class="sub-card-item ${rej?'is-rejected':(appr?'is-approved':'')}">
+        <div><div class="row-flex" style="justify-content:space-between;margin-bottom:4px;"><span class="tag tag-purple">${ic[b.loaiBai]||b.loaiBai}: ${b.monHoc}</span><span style="font-size:11px;color:var(--muted);">${b.ngay}</span></div>
+        <div style="font-weight:700;font-size:14px;">👤 ${hs.hoTen}</div><div style="margin-top:4px;"><span class="tag ${rej?'tag-red':(appr?'tag-green':'tag-warn')}">${b.trangThai}</span></div>${aiH}</div>
+        <div class="row-flex">${b.linkFile?`<a href="${b.linkFile}" target="_blank" class="btn btn-outline btn-sm" style="text-decoration:none;">🔍 Xem/Nghe</a>`:''}${isCB?`<button class="btn btn-purple btn-sm" onclick="kiemTraAI('${b.id}')">🤖 Quét AI</button><button class="btn btn-success btn-sm" onclick="duyetBai('${b.id}','duyet')">✅ Duyệt</button><button class="btn btn-danger btn-sm" onclick="openRejectModal('${b.id}')">🚫 Loại</button>`:''}</div>
+      </div>`;
+    }).join('');
+  }
+
+  async function saveGiaoBai() {
+    const mons = Array.from(document.querySelectorAll('.gb-chk:checked')).map(c => c.value);
+    const khac = document.getElementById('gbMonKhac').value.split(',').map(s => s.trim()).filter(Boolean);
+    const r = await apiPost({ action: 'giaoBai', isoDate: selectedIsoDate, monHoc: [...new Set([...mons, ...khac])], nguoiTao: currentUser.hoTen });
+    if (r.ok) { toast('💾 ' + r.msg); loadData(); } else alert(r.msg);
+  }
+  async function kiemTraAI(id) {
+    const r = await apiPost({ action: 'kiemTraAI', idBai: id }, '🤖 AI đang phân tích...');
+    if (r.ok && r.result) { aiCache[id] = r.result; renderAllSubmissionsForGrader(); toast('🤖 Đã quét AI xong!'); } else alert(r.msg);
+  }
+  async function duyetBai(id, hd) { const r = await apiPost({ action: 'duyetBai', idBai: id, hanhDong: hd, nguoiCham: currentUser.hoTen }); if (r.ok) { toast('✅ ' + r.msg); loadData(); } else alert(r.msg); }
+  function openRejectModal(id) {
+    activeRejectBaiId = id; const it = appData.baiNopTuan.find(b => b.id === id);
+    document.getElementById('rejectModalInfo').textContent = it ? `Bài: [${it.loaiBai}] ${it.monHoc} (${it.ngay})` : '';
+    document.getElementById('rejectNote').value = aiCache[id] ? `AI cảnh báo ${aiCache[id].mucDo}: ${aiCache[id].ketLuan}` : '';
+    document.getElementById('rejectModal').classList.remove('hidden');
+  }
+  async function confirmRejectBai() {
+    const r = await apiPost({ action: 'duyetBai', idBai: activeRejectBaiId, hanhDong: 'loai', lyDoLoai: document.getElementById('rejectReason').value, ghiChu: document.getElementById('rejectNote').value.trim(), nguoiCham: currentUser.hoTen });
+    if (r.ok) { closeModal('rejectModal'); toast('🚨 ' + r.msg); loadData(); } else alert(r.msg);
+  }
+  async function submitChamDiem(p, mang) {
+    const hs = appData.dsLop.find(x => x.maHS === document.getElementById(p + 'SelectHS').value);
+    const loai = document.getElementById(p + 'Loai').value, soDiem = Number(document.getElementById(p + 'SoDiem').value), lyDo = document.getElementById(p + 'LyDo').value.trim();
+    if (!hs || !soDiem || !lyDo) { alert('Nhập đủ thông tin!'); return; }
+    const r = await apiPost({ action: 'chamDiem', isoDate: selectedIsoDate, maHS: hs.maHS, hoTen: hs.hoTen, loai, soDiem, lyDo, mang, nguoiCham: currentUser.hoTen });
+    if (r.ok) { toast('✅ ' + r.msg); loadData(); } else alert(r.msg);
+  }
+
+  // TRANG ADMIN GVCN (2 MẢNG + AI + KHIẾU NẠI)
+  function renderGvcnAdmin() {
+    renderGvcn2Mang();
+    const pKN = appData.nhatKyTuan.filter(l => l.trangThaiKN === 'Đang khiếu nại'), pAI = appData.baiNopBaoCao || [], tot = pKN.length + pAI.length;
+    const bd = document.getElementById('ttBadge'), bn = document.getElementById('gvcnKnBanner');
+    if (tot) { bd.textContent = tot; bd.classList.remove('hidden'); bn.textContent = `🔔 GVCN có ${pAI.length} báo cáo AI/chép mạng & ${pKN.length} khiếu nại chờ xử lý!`; bn.classList.remove('hidden'); }
+    else { bd.classList.add('hidden'); bn.classList.add('hidden'); }
+
+    document.getElementById('aiReportList').innerHTML = !pAI.length ? '<p style="color:var(--muted);font-size:13px;">Không có báo cáo vi phạm.</p>'
+      : pAI.map(b => {
+          const hs = appData.dsLop.find(x => x.maHS === b.maHS);
+          return `<div class="mon-box rejected"><b>👤 ${hs ? hs.hoTen + ' (Tổ ' + hs.to + ')' : b.maHS}</b> — ${b.ngay} • <span class="tag tag-blue">${b.loaiBai}: ${b.monHoc}</span><div style="margin:4px 0;font-size:13px;">🚨 <b>${b.trangThai}</b> (${b.nguoiCham}) • ${b.linkFile ? `<a href="${b.linkFile}" target="_blank"><b>Xem bài</b></a>` : ''}</div><div class="row-flex"><input type="number" id="aiTru_${b.id}" value="${b.loaiBai==='BTVN'?2:0}" min="0" style="width:80px;" /><input type="text" id="aiNote_${b.id}" placeholder="Ghi chú GVCN..." style="flex:1;min-width:140px;" /><button class="btn btn-danger btn-sm" onclick="gvcnXuLyBai('${b.id}','xacnhan_loai')">🚫 Chốt loại</button><button class="btn btn-success btn-sm" onclick="gvcnXuLyBai('${b.id}','khoiphuc')">✅ Khôi phục</button></div></div>`;
+        }).join('');
+
+    document.getElementById('knList').innerHTML = !pKN.length ? '<p style="color:var(--muted);font-size:13px;">Không có khiếu nại trong tuần này.</p>'
+      : pKN.map(l => `<div class="mon-box" style="background:#fffbeb;border-color:#fde68a;"><b>👤 ${l.hoTen}</b> (${l.thu} - ${l.ngay}) • <b>${l.cong>0?'+'+l.cong:'-'+l.tru}đ</b> (${cleanLyDo(l.lyDo)})<div style="font-size:13px;margin:4px 0;">🚩 ${l.noiDungKN}</div><div class="row-flex"><input type="number" id="knCong_${l.id}" value="${l.cong}" min="0" style="width:70px;" /><input type="number" id="knTru_${l.id}" value="0" min="0" style="width:70px;" /><input type="text" id="knPh_${l.id}" placeholder="Phản hồi..." style="flex:1;min-width:130px;" /><button class="btn btn-success btn-sm" onclick="xuLyKN('${l.id}','sua')">✅ Chấm lại</button><button class="btn btn-danger btn-sm" onclick="xuLyKN('${l.id}','giu')">❌ Giữ nguyên</button></div></div>`).join('');
+  }
+
+  function renderGvcn2Mang() {
+    const fTo = Number(document.getElementById('adminFilterTo').value);
+    const list = (fTo === 0 ? appData.dsLop : appData.dsLop.filter(x => x.to === fTo)).slice().sort((a, b) => a.to - b.to || a.hoTen.localeCompare(b.hoTen));
+    const build = (key) => list.map((hs, i) => {
+      const logs = appData.nhatKyTuan.filter(l => l.maHS === hs.maHS && l.mang === key);
+      const c = logs.reduce((s, l) => s + l.cong, 0), t = logs.reduce((s, l) => s + l.tru, 0), th = t === 0 ? 10 : 0, tong = th + c - t;
+      const ct = !logs.length ? `<span style="color:#94a3b8;font-style:italic;font-size:12px;">Không phát sinh tuần ${appData.selTuan}</span>`
+        : logs.map(l => `<div class="mini-log"><b>${l.thu} (${l.ngay}):</b> ${l.cong?`<span class="pts-plus">+${l.cong}đ</span>`:''}${l.tru?`<span class="pts-minus">-${l.tru}đ</span>`:''} — ${cleanLyDo(l.lyDo)}</div>`).join('');
+      return `<tr><td>${i+1}</td><td class="left sticky-col"><b>${hs.hoTen}</b><br><span style="font-size:11px;color:var(--muted);">Tổ ${hs.to}</span></td><td class="left">${ct}</td><td>${th?'<span class="tag tag-green">+10đ ⭐</span>':'<span class="tag tag-red">0đ</span>'}</td><td class="pts-total">${tong>=0?'+'+tong:tong}đ</td></tr>`;
+    }).join('');
+    document.getElementById('admHocTapBody').innerHTML = build('HocTap');
+    document.getElementById('admNeNepBody').innerHTML = build('NeNep');
+  }
+
+  async function gvcnXuLyBai(id, hd) {
+    const r = await apiPost({ action: 'gvcnXuLyBai', idBai: id, hanhDong: hd, diemTru: Number(document.getElementById('aiTru_' + id)?.value) || 0, ghiChuGVCN: (document.getElementById('aiNote_' + id)?.value || '').trim() });
+    if (r.ok) { toast('⚖️ ' + r.msg); loadData(); } else alert(r.msg);
+  }
+  async function xuLyKN(id, hd) {
+    const r = await apiPost({ action: 'xuLyKhieuNai', idLog: id, hanhDong: hd, congMoi: Number(document.getElementById('knCong_' + id).value) || 0, truMoi: Number(document.getElementById('knTru_' + id).value) || 0, phanHoi: document.getElementById('knPh_' + id).value.trim() });
+    if (r.ok) { toast('⚖️ ' + r.msg); loadData(); } else alert(r.msg);
+  }
+
+  // TAB 4: BẢNG VÀNG, NHẬT KÝ & TỔNG HỢP
+  function renderBangVang() {
+    document.getElementById('bvTuanLabel').textContent = `Tuần ${appData.selTuan}`;
+    const to = Number(document.getElementById('bvFilterTo').value), list = to === 0 ? appData.bangVang : appData.bangVang.filter(x => x.to === to);
+    const days = ['T2','T3','T4','T5','T6','T7'];
+    document.getElementById('bvBody').innerHTML = list.map((hs, i) => `<tr><td><b>#${i+1}</b></td><td class="left sticky-col"><b>${hs.hoTen}</b><br><span style="font-size:11px;color:var(--muted)">Tổ ${hs.to}</span></td>${days.map(d => { const v = hs.ngay[d]; return (!v || (!v.c && !v.t)) ? '<td class="pts-zero">—</td>' : `<td>${v.c?`<span class="pts-plus">+${v.c}</span>`:''}${v.c&&v.t?'<br>':''}${v.t?`<span class="pts-minus">-${v.t}</span>`:''}</td>`; }).join('')}<td><span class="tag ${hs.thuongHT?'tag-green':'tag-red'}">HT:${hs.thuongHT}</span> <span class="tag ${hs.thuongNN?'tag-blue':'tag-red'}">NN:${hs.thuongNN}</span></td><td class="pts-total">${hs.tongTuan}đ</td></tr>`).join('');
+  }
+
+  function renderTongHopNam() {
+    const to = Number(document.getElementById('thFilterTo').value), list = to === 0 ? appData.tongHopNam : appData.tongHopNam.filter(x => x.to === to);
+    document.getElementById('thBody').innerHTML = list.map((hs, i) => `<tr><td><b>#${i+1}</b></td><td class="left sticky-col"><b>${hs.hoTen}</b><br><span style="font-size:11px;color:var(--muted)">Tổ ${hs.to}</span></td>${[9,10,11,12].map(m => `<td>${hs.thang[m]||'<span class="pts-zero">0</span>'}</td>`).join('')}<td style="background:#eff6ff;font-weight:700;color:#1e40af;">${hs.hk1}</td>${[1,2,3,4,5].map(m => `<td>${hs.thang[m]||'<span class="pts-zero">0</span>'}</td>`).join('')}<td style="background:#eff6ff;font-weight:700;color:#1e40af;">${hs.hk2}</td><td style="background:#e8f5e9;font-weight:800;color:#2e7d32;">${hs.caNam}đ</td></tr>`).join('');
+  }
+
+  function initNhatKy() { if (['GVCN', 'ToTruong', 'LopPho', 'BiThu'].includes(currentUser.vaiTro)) populateNkStudentSelect(); else renderNhatKy(); }
+  function populateNkStudentSelect() {
+    const to = Number(document.getElementById('nkFilterTo').value), list = to === 0 ? appData.dsLop : appData.dsLop.filter(x => x.to === to);
+    const sel = document.getElementById('nkSelectHS'), prev = sel.value;
+    sel.innerHTML = list.map(hs => `<option value="${hs.maHS}">Tổ ${hs.to} - ${hs.hoTen}</option>`).join('');
+    if (prev && list.some(x => x.maHS === prev)) sel.value = prev;
+    renderNhatKy();
+  }
+  function renderNhatKy() {
+    const isCB = ['GVCN', 'ToTruong', 'LopPho', 'BiThu'].includes(currentUser.vaiTro);
+    const maHS = isCB ? document.getElementById('nkSelectHS').value : currentUser.maHS;
+    const hs = appData.bangVang.find(x => x.maHS === maHS); if (!hs) return;
+    document.getElementById('nkHeaderInfo').innerHTML = `👤 <b>${hs.hoTen}</b> (Tổ ${hs.to}) — <b>Tuần ${appData.selTuan}: ${hs.tongTuan}đ</b> (Thưởng HT: +${hs.thuongHT}đ • Thưởng NN: +${hs.thuongNN}đ)`;
+    const fDay = document.getElementById('nkFilterDay').value;
+    let days = [{c:'T2',l:'Thứ 2'},{c:'T3',l:'Thứ 3'},{c:'T4',l:'Thứ 4'},{c:'T5',l:'Thứ 5'},{c:'T6',l:'Thứ 6'},{c:'T7',l:'Thứ 7'}];
+    if (fDay !== 'ALL') days = days.filter(d => d.c === fDay);
+    const logs = appData.nhatKyTuan.filter(l => l.maHS === maHS);
+    document.getElementById('nkBody').innerHTML = days.map(d => {
+      const dl = logs.filter(l => l.thu === d.c);
+      if (!dl.length) return `<tr><td><b>${d.l}</b></td><td class="left" style="color:#94a3b8;font-style:italic;">Chưa có ghi nhận</td></tr>`;
+      return `<tr><td><b>${d.l}</b></td><td class="left">${dl.map(l => `<div class="log-entry"><div><span class="${l.cong>0?'pts-plus':'pts-minus'}">${l.cong>0?'+'+l.cong:'-'+l.tru}đ</span> <b>${cleanLyDo(l.lyDo)}</b><div style="font-size:11px;color:var(--muted);">${l.ngay} • ${l.nguoiCham}</div>${l.phanHoiGVCN?`<div style="font-size:12px;color:var(--primary);">💬 GVCN: ${l.phanHoiGVCN}</div>`:''}</div><div>${l.trangThaiKN==='Đang khiếu nại'?'<span class="tag tag-warn">⏳ Chờ GVCN</span>':(l.trangThaiKN==='Đã chấm lại'?'<span class="tag tag-green">✅ Đã chấm lại</span>':(l.trangThaiKN==='GVCN đã chốt'?'<span class="tag tag-blue">🔒 Đã chốt</span>':(maHS===currentUser.maHS?`<button class="btn btn-outline btn-sm" onclick="openKnModal('${l.id}')">🚩 Khiếu nại</button>`:'')))}</div></div>`).join('')}</td></tr>`;
+    }).join('');
+  }
+  function openKnModal(id) { activeKnLogId = id; const l = appData.nhatKyTuan.find(x => x.id === id); document.getElementById('knModalInfo').textContent = 'Mục khiếu nại: ' + (l ? cleanLyDo(l.lyDo) : ''); document.getElementById('knModalText').value = ''; document.getElementById('knModal').classList.remove('hidden'); }
+  async function confirmSendKn() { const t = document.getElementById('knModalText').value.trim(); if (!t) { alert('Nhập lý do!'); return; } const r = await apiPost({ action: 'guiKhieuNai', idLog: activeKnLogId, noiDungKN: t }); if (r.ok) { closeModal('knModal'); toast('🚩 ' + r.msg); loadData(); } else alert(r.msg); }
+</script>
+</body>
+</html>
