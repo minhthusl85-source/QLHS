@@ -30,7 +30,6 @@
       font-size: 14px;
       line-height: 1.5;
     }
-    /* HEADER 2D GỌN GÀNG KHÔNG CUỘN NGANG */
     .topbar {
       background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 100%);
       color: #fff;
@@ -88,8 +87,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    /* LAYOUT & CARDS */
     .container { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
     .card {
       background: var(--card);
@@ -111,8 +108,6 @@
     }
     .card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--primary); }
     .card-desc { margin: 3px 0 0 0; font-size: 13px; color: var(--muted); }
-
-    /* SUB-TABS */
     .sub-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -134,8 +129,6 @@
       color: #fff;
       border-color: var(--primary);
     }
-
-    /* CONTROLS */
     .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; align-items: end; }
     .col-3 { grid-column: span 3; }
     .col-4 { grid-column: span 4; }
@@ -173,8 +166,6 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #f8fafc; color: var(--primary); border: 1px solid var(--border); }
-
-    /* TABLES & BADGES */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th {
@@ -199,8 +190,6 @@
     .b-err { background: var(--danger-bg); color: var(--danger); }
     .b-warn { background: var(--warn-bg); color: var(--warn); }
     .b-info { background: var(--primary-light); color: var(--primary); }
-
-    /* SUBJECT CHECKBOX GRID */
     .mon-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
@@ -219,27 +208,21 @@
       font-weight: 600;
     }
     .mon-item input { width: 16px; height: 16px; }
-
-    /* UPLOAD BOX */
     .upload-box {
       border: 2px dashed #93c5fd;
       background: #f8fafc;
       border-radius: 12px;
       padding: 16px;
     }
-
-    /* LOGIN BOX */
     .login-wrap {
-      max-width: 420px;
-      margin: 50px auto;
+      max-width: 400px;
+      margin: 60px auto;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px;
+      padding: 28px;
       box-shadow: 0 10px 25px rgba(15, 76, 129, 0.1);
     }
-
-    /* LOADING TOAST */
     #loadingOverlay {
       position: fixed;
       inset: 0;
@@ -276,29 +259,24 @@
   </div>
 </header>
 
-<!-- MÀN HÌNH ĐĂNG NHẬP -->
+<!-- MÀN HÌNH ĐĂNG NHẬP GỌN GÀNG (CHỈ CÓ MÃ ĐĂNG NHẬP & MẬT KHẨU) -->
 <div id="loginScreen" class="login-wrap">
   <h2 style="margin:0 0 6px 0; color:var(--primary); font-size:20px;">Đăng nhập Hệ thống Lớp</h2>
-  <p style="margin:0 0 16px 0; color:var(--muted); font-size:13.5px;">Nhập mã đăng nhập (GVCN, Cán bộ lớp hoặc Mã học sinh) và mật khẩu.</p>
+  <p style="margin:0 0 18px 0; color:var(--muted); font-size:13.5px;">Nhập mã đăng nhập (GVCN, Cán bộ lớp hoặc Mã học sinh) và mật khẩu.</p>
 
-  <div style="margin-bottom:12px;">
+  <div style="margin-bottom:14px;">
     <label class="lbl">Mã đăng nhập</label>
     <input type="text" id="loginMa" placeholder="Ví dụ: GVCN hoặc HS01">
   </div>
-  <div style="margin-bottom:14px;">
+  <div style="margin-bottom:18px;">
     <label class="lbl">Mật khẩu</label>
-    <input type="password" id="loginMk" placeholder="Nhập mật khẩu">
-  </div>
-  <div id="apiConfigBox" style="margin-bottom:14px;">
-    <label class="lbl">Link Google Apps Script (/exec)</label>
-    <input type="text" id="inputApiUrl" placeholder="https://script.google.com/macros/s/.../exec">
+    <input type="password" id="loginMk" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter') xuLyDangNhap()">
   </div>
   <button class="btn btn-primary" style="width:100%; height:42px; font-size:15px;" onclick="xuLyDangNhap()">🔐 Đăng nhập ngay</button>
 </div>
 
 <!-- MÀN HÌNH LÀM VIỆC CHÍNH -->
 <main id="mainApp" class="container" style="display:none;">
-  <!-- THANH CHỌN NGÀY / TUẦN CHUNG -->
   <div class="card" style="padding:12px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
     <div style="font-weight:700; color:var(--primary);">
       📅 Thời gian đang xem: <span id="lblNgayTuan">Hôm nay</span>
@@ -695,7 +673,7 @@
 <script>
 // =========================================================================
 // DÁN LINK WEB APP (/exec) TỪ GOOGLE APPS SCRIPT CỦA CÔ VÀO DÒNG DƯỚI ĐÂY:
-const DEFAULT_API_URL = "DAN_LINK_WEB_APP_CUA_CO_VAO_DAY";
+const API_URL = "DAN_LINK_WEB_APP_CUA_CO_VAO_DAY";
 // =========================================================================
 
 const DS_MON_HOC = [
@@ -703,7 +681,6 @@ const DS_MON_HOC = [
   'Lịch sử', 'Địa lí', 'GDKT & PL', 'Tin học', 'Công nghệ', 'GDĐP'
 ];
 
-let API_URL = localStorage.getItem('QLHS_API_URL') || (DEFAULT_API_URL.startsWith('http') ? DEFAULT_API_URL : '');
 let CURRENT_USER = JSON.parse(localStorage.getItem('QLHS_USER') || 'null');
 let APP_DATA = null;
 let NN_CURRENT_MANG = 'HocTap';
@@ -715,8 +692,8 @@ function setLoading(show, msg) {
 }
 
 async function callApi(payload, loadingMsg) {
-  if (!API_URL) {
-    alert('Vui lòng nhập đường link Web App (/exec) từ Google Apps Script!');
+  if (!API_URL || !API_URL.startsWith('http')) {
+    alert('Hệ thống chưa được gắn link Web App (/exec) trong mã nguồn!');
     return { ok: false, msg: 'Chưa cấu hình API_URL' };
   }
   if (loadingMsg) setLoading(true, loadingMsg);
@@ -735,19 +712,13 @@ async function callApi(payload, loadingMsg) {
 
 // KHỞI TẠO TRANG
 window.addEventListener('DOMContentLoaded', () => {
-  if (API_URL) {
-    document.getElementById('inputApiUrl').value = API_URL;
-    if (DEFAULT_API_URL.startsWith('http')) {
-      document.getElementById('apiConfigBox').style.display = 'none';
-    }
-  }
   const selTuan = document.getElementById('selTuanXem');
   selTuan.innerHTML = '<option value="">Tự động theo ngày</option>';
   for (let w = 1; w <= 37; w++) {
     selTuan.innerHTML += `<option value="${w}">Tuần ${w}</option>`;
   }
 
-  if (CURRENT_USER && API_URL) {
+  if (CURRENT_USER && API_URL.startsWith('http')) {
     khoiDongSauDangNhap();
   }
 });
@@ -755,11 +726,6 @@ window.addEventListener('DOMContentLoaded', () => {
 async function xuLyDangNhap() {
   const maHS = document.getElementById('loginMa').value.trim();
   const matKhau = document.getElementById('loginMk').value.trim();
-  const inputUrl = document.getElementById('inputApiUrl').value.trim();
-  if (inputUrl) {
-    API_URL = inputUrl;
-    localStorage.setItem('QLHS_API_URL', API_URL);
-  }
   if (!maHS || !matKhau) {
     alert('Vui lòng nhập đầy đủ mã đăng nhập và mật khẩu!');
     return;
@@ -1141,7 +1107,6 @@ function renderHocSinh() {
   if (!APP_DATA) return;
   capNhatFormNopBaiHS();
 
-  // Bài đã nộp của HS
   const myBais = (APP_DATA.baiNopTuan || []).filter(b => b.maHS === CURRENT_USER.maHS);
   document.getElementById('tbodyBaiNopCuaHS').innerHTML = myBais.slice().reverse().map(b => `
     <tr>
@@ -1153,7 +1118,6 @@ function renderHocSinh() {
     </tr>
   `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Tuần này em chưa nộp bài nào.</td></tr>';
 
-  // Điểm cá nhân tuần
   const myRank = (APP_DATA.bangVang || []).find(x => x.maHS === CURRENT_USER.maHS);
   document.getElementById('hsDiemTuanLabel').textContent = myRank ? `${myRank.tongTuan}đ (Hạng #${APP_DATA.bangVang.indexOf(myRank) + 1})` : '120đ';
 
