@@ -108,12 +108,7 @@
     }
     .card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--primary); }
     .card-desc { margin: 3px 0 0 0; font-size: 13px; color: var(--muted); }
-    .sub-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .sub-tab {
       border: 1px solid var(--border);
       background: #fff;
@@ -124,20 +119,15 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .sub-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .sub-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; align-items: end; }
     .col-3 { grid-column: span 3; }
     .col-4 { grid-column: span 4; }
     .col-5 { grid-column: span 5; }
     .col-6 { grid-column: span 6; }
-    .col-8 { grid-column: span 8; }
     .col-12 { grid-column: span 12; }
     @media (max-width: 768px) {
-      .col-3, .col-4, .col-5, .col-6, .col-8 { grid-column: span 12; }
+      .col-3, .col-4, .col-5, .col-6 { grid-column: span 12; }
     }
     label.lbl { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
     input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
@@ -179,13 +169,7 @@
     }
     td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
     .b-ok { background: var(--success-bg); color: var(--success); }
     .b-err { background: var(--danger-bg); color: var(--danger); }
     .b-warn { background: var(--warn-bg); color: var(--warn); }
@@ -208,12 +192,7 @@
       font-weight: 600;
     }
     .mon-item input { width: 16px; height: 16px; }
-    .upload-box {
-      border: 2px dashed #93c5fd;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 16px;
-    }
+    .upload-box { border: 2px dashed #93c5fd; background: #f8fafc; border-radius: 12px; padding: 16px; }
     .login-wrap {
       max-width: 400px;
       margin: 60px auto;
@@ -246,7 +225,6 @@
 
 <div id="loadingOverlay"><div class="loading-card" id="loadingText">⏳ Đang xử lý dữ liệu...</div></div>
 
-<!-- THANH TIÊU ĐỀ 2D -->
 <header class="topbar">
   <div>
     <div class="brand-title">🏫 THPT MƯỜNG BÚ — QUẢN LÝ THI ĐUA &amp; TỰ HỌC THÔNG MINH</div>
@@ -259,11 +237,9 @@
   </div>
 </header>
 
-<!-- MÀN HÌNH ĐĂNG NHẬP GỌN GÀNG (CHỈ CÓ MÃ ĐĂNG NHẬP & MẬT KHẨU) -->
 <div id="loginScreen" class="login-wrap">
   <h2 style="margin:0 0 6px 0; color:var(--primary); font-size:20px;">Đăng nhập Hệ thống Lớp</h2>
   <p style="margin:0 0 18px 0; color:var(--muted); font-size:13.5px;">Nhập mã đăng nhập (GVCN, Cán bộ lớp hoặc Mã học sinh) và mật khẩu.</p>
-
   <div style="margin-bottom:14px;">
     <label class="lbl">Mã đăng nhập</label>
     <input type="text" id="loginMa" placeholder="Ví dụ: GVCN hoặc HS01">
@@ -275,7 +251,6 @@
   <button class="btn btn-primary" style="width:100%; height:42px; font-size:15px;" onclick="xuLyDangNhap()">🔐 Đăng nhập ngay</button>
 </div>
 
-<!-- MÀN HÌNH LÀM VIỆC CHÍNH -->
 <main id="mainApp" class="container" style="display:none;">
   <div class="card" style="padding:12px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
     <div style="font-weight:700; color:var(--primary);">
@@ -290,9 +265,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- PHÂN HỆ 1: GIÁO VIÊN CHỦ NHIỆM (GVCN)                     -->
-  <!-- ========================================================= -->
+  <!-- PHÂN HỆ 1: GIÁO VIÊN CHỦ NHIỆM (GVCN) -->
   <section id="viewGVCN" style="display:none;">
     <div class="sub-tabs">
       <button class="sub-tab active" onclick="moTabGVCN('tabGvcnBangVang', this)">🏆 Bảng Vàng &amp; Tổng Hợp Năm</button>
@@ -302,7 +275,6 @@
       <button class="sub-tab" onclick="moTabGVCN('tabGvcnPhanQuyen', this)">🔑 Phân Quyền Cán Bộ Lớp</button>
     </div>
 
-    <!-- TAB GVCN 1: BẢNG VÀNG TUẦN & TỔNG HỢP NĂM -->
     <div id="tabGvcnBangVang" class="gvcn-tab">
       <div class="card">
         <div class="card-header">
@@ -359,7 +331,6 @@
       </div>
     </div>
 
-    <!-- TAB GVCN 2: QUÉT ẢNH NỀ NẾP CÁC TỔ & CHẤM NHANH -->
     <div id="tabGvcnNeNep" class="gvcn-tab" style="display:none;">
       <div class="card">
         <div class="card-header">
@@ -368,7 +339,6 @@
             <p class="card-desc">Chọn cùng lúc nhiều ảnh của Tổ 1 → Tổ 5. AI tự nhận diện học sinh, ngày, lỗi nề nếp hoặc điểm giỏi và cộng/trừ tự động.</p>
           </div>
         </div>
-
         <div class="upload-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
           <div>
             <div style="font-weight:700; color:var(--primary);">Tải ảnh sổ theo dõi của các tổ (chọn được nhiều ảnh)</div>
@@ -385,8 +355,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">✍️ Chấm Điểm Nhanh 1 Học Sinh (Điểm Giỏi / Nề Nếp Phát Sinh)</h3>
-            <p class="card-desc">Dùng khi cần thưởng nóng điểm giỏi/phát biểu hoặc trừ lỗi phát sinh cho 1 em.</p>
+            <h3 class="card-title">✍️ Chấm Điểm Nhanh 1 Học Sinh (Học Tập / Nề Nếp Phát Sinh)</h3>
+            <p class="card-desc">Dùng khi cần thưởng nóng điểm giỏi, đọc sách, sáng tạo hoặc trừ lỗi phát sinh cho 1 em.</p>
           </div>
         </div>
         <div class="grid-12">
@@ -412,6 +382,8 @@
                 <option value="HocTap|Cong|2|Điểm giỏi (9, 10)">+2đ • Điểm giỏi (9, 10)</option>
                 <option value="HocTap|Cong|1|Điểm khá (8)">+1đ • Điểm khá (8)</option>
                 <option value="HocTap|Cong|2|Phát biểu xây dựng bài">+2đ • Phát biểu xây dựng bài</option>
+                <option value="HocTap|Cong|1|Đọc sách & ghi âm (tối đa 6đ/tuần)">+1đ • Đọc sách &amp; ghi âm</option>
+                <option value="HocTap|Cong|1|Sản phẩm sáng tạo / Phương pháp học hay">+1đ • Ý tưởng sáng tạo</option>
               </optgroup>
               <optgroup label="🏫 Mảng Nề nếp">
                 <option value="NeNep|Tru|10|Mất trật tự (GVBM / Cờ đỏ nhắc nhở)">-10đ • Mất trật tự</option>
@@ -463,7 +435,6 @@
       </div>
     </div>
 
-    <!-- TAB GVCN 3: CẢNH BÁO GIAN LẬN AI & KHIẾU NẠI -->
     <div id="tabGvcnCanhBao" class="gvcn-tab" style="display:none;">
       <div class="card">
         <div class="card-header">
@@ -474,7 +445,6 @@
         </div>
         <div id="boxDanhSachCanhBaoAI"></div>
       </div>
-
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">📩 Khiếu Nại Điểm Của Học Sinh Cần Giải Quyết</h3>
@@ -483,13 +453,12 @@
       </div>
     </div>
 
-    <!-- TAB GVCN 4: KHO Ý TƯỞNG SÁNG TẠO & ĐỌC SÁCH -->
     <div id="tabGvcnSangTao" class="gvcn-tab" style="display:none;">
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">💡 Kho Ý Tưởng Sáng Tạo Của Học Sinh (AI Đã Duyệt &amp; Kiểm Tra Hành Văn)</h3>
-            <p class="card-desc">Các bài trùng ý tưởng nhưng khác cách hành văn đều được hệ thống tự động duyệt và cộng +1đ.</p>
+            <h3 class="card-title">💡 Kho Ý Tưởng Sáng Tạo Của Học Sinh (Tự Động Cộng +1đ / Bài Hợp Lệ)</h3>
+            <p class="card-desc">Các bài trùng ý tưởng nhưng khác cách hành văn đều được hệ thống tự động duyệt và cộng +1đ (tối đa 6đ/tuần).</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -508,10 +477,9 @@
           </table>
         </div>
       </div>
-
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">📚 Kết Quả Tự Đọc Sách &amp; Ghi Âm Ở Nhà</h3>
+          <h3 class="card-title">📚 Kết Quả Tự Đọc Sách &amp; Ghi Âm Ở Nhà (Tự Động Cộng +1đ / Lượt)</h3>
         </div>
         <div class="table-wrap">
           <table>
@@ -531,7 +499,6 @@
       </div>
     </div>
 
-    <!-- TAB GVCN 5: PHÂN QUYỀN CÁN BỘ LỚP -->
     <div id="tabGvcnPhanQuyen" class="gvcn-tab" style="display:none;">
       <div class="card">
         <div class="card-header">
@@ -559,9 +526,7 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- PHÂN HỆ 2: CÁN BỘ LỚP GIAO BÀI HẰNG NGÀY                  -->
-  <!-- ========================================================= -->
+  <!-- PHÂN HỆ 2: CÁN BỘ LỚP GIAO BÀI HẰNG NGÀY -->
   <section id="viewCanBoLop" style="display:none;">
     <div class="card">
       <div class="card-header">
@@ -575,18 +540,15 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- PHÂN HỆ 3: HỌC SINH NỘP BÀI & XEM ĐIỂM CÁ NHÂN            -->
-  <!-- ========================================================= -->
+  <!-- PHÂN HỆ 3: HỌC SINH NỘP BÀI & XEM ĐIỂM CÁ NHÂN -->
   <section id="viewHocSinh" style="display:none;">
     <div class="card">
       <div class="card-header">
         <div>
           <h3 class="card-title">📤 Nộp Bài Tập, Đọc Sách, Ý Tưởng Sáng Tạo &amp; Điểm Giỏi</h3>
-          <p class="card-desc">Hỗ trợ tải nhiều trang ảnh cùng lúc cho mỗi môn (tối đa 8 tệp). AI chấm và trả kết quả tự động sau 3–5 giây.</p>
+          <p class="card-desc">Hỗ trợ tải nhiều trang ảnh cùng lúc cho mỗi môn (tối đa 8 tệp). AI chấm và cộng điểm tự động sau 3–5 giây.</p>
         </div>
       </div>
-
       <div class="grid-12">
         <div class="col-4">
           <label class="lbl">Loại bài nộp</label>
@@ -597,17 +559,14 @@
             <option value="DiemGioi">🌟 Minh chứng Điểm giỏi 9–10 (+2đ) / Khá 8 (+1đ)</option>
           </select>
         </div>
-
         <div class="col-4">
           <label class="lbl">Môn học / Lĩnh vực</label>
           <select id="hsMonHoc"></select>
         </div>
-
         <div class="col-4">
           <label class="lbl">Ghi chú / Nội dung viết (không bắt buộc)</label>
           <input type="text" id="hsGhiChuBai" placeholder="Ví dụ: Tên sách hoặc mô tả ngắn ý tưởng">
         </div>
-
         <div class="col-12">
           <div class="upload-box">
             <label class="lbl">📎 Chọn ảnh bài làm / tệp ghi âm (Có thể chọn nhiều trang ảnh cùng lúc cho 1 môn, tối đa 8 tệp):</label>
@@ -615,12 +574,10 @@
             <div id="hsPreviewFiles" style="margin-top:8px; font-size:13px; color:var(--primary);"></div>
           </div>
         </div>
-
         <div class="col-12">
-          <button class="btn btn-primary" style="height:42px; font-size:15px;" onclick="hocSinhGuiBai()">🚀 Gửi Bài &amp; AI Tự Động Duyệt</button>
+          <button class="btn btn-primary" style="height:42px; font-size:15px;" onclick="hocSinhGuiBai()">🚀 Gửi Bài &amp; Tự Động Duyệt / Cộng Điểm</button>
         </div>
       </div>
-
       <div id="hsKetQuaNopBox" style="margin-top:14px;"></div>
     </div>
 
@@ -636,7 +593,7 @@
               <th>Loại bài</th>
               <th>Môn</th>
               <th>Tệp đính kèm</th>
-              <th>Kết quả AI</th>
+              <th>Kết quả</th>
             </tr>
           </thead>
           <tbody id="tbodyBaiNopCuaHS"></tbody>
@@ -671,14 +628,8 @@
 </main>
 
 <script>
-// ĐÃ GẮN CỐ ĐỊNH LINK WEB APP (/exec) CỦA CÔ:
 const API_URL = "https://script.google.com/macros/s/AKfycbyf6PYckF6JUnU5IxvjwTlJdPxLyWoQ-jegpWhKPpFKTeexmr80A8f55TLRC-mXMs5V/exec";
-
-const DS_MON_HOC = [
-  'Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lí', 'Hóa học', 'Sinh học',
-  'Lịch sử', 'Địa lí', 'GDKT & PL', 'Tin học', 'Công nghệ', 'GDĐP'
-];
-
+const DS_MON_HOC = ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lí', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lí', 'GDKT & PL', 'Tin học', 'Công nghệ', 'GDĐP'];
 let CURRENT_USER = JSON.parse(localStorage.getItem('QLHS_USER') || 'null');
 let APP_DATA = null;
 let NN_CURRENT_MANG = 'HocTap';
@@ -692,10 +643,7 @@ function setLoading(show, msg) {
 async function callApi(payload, loadingMsg) {
   if (loadingMsg) setLoading(true, loadingMsg);
   try {
-    const resp = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
+    const resp = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
     return await resp.json();
   } catch (err) {
     return { ok: false, msg: 'Lỗi kết nối máy chủ: ' + err.message };
@@ -704,31 +652,19 @@ async function callApi(payload, loadingMsg) {
   }
 }
 
-// KHỞI TẠO TRANG
 window.addEventListener('DOMContentLoaded', () => {
   const selTuan = document.getElementById('selTuanXem');
   selTuan.innerHTML = '<option value="">Tự động theo ngày</option>';
-  for (let w = 1; w <= 37; w++) {
-    selTuan.innerHTML += `<option value="${w}">Tuần ${w}</option>`;
-  }
-
-  if (CURRENT_USER) {
-    khoiDongSauDangNhap();
-  }
+  for (let w = 1; w <= 37; w++) selTuan.innerHTML += `<option value="${w}">Tuần ${w}</option>`;
+  if (CURRENT_USER) khoiDongSauDangNhap();
 });
 
 async function xuLyDangNhap() {
   const maHS = document.getElementById('loginMa').value.trim();
   const matKhau = document.getElementById('loginMk').value.trim();
-  if (!maHS || !matKhau) {
-    alert('Vui lòng nhập đầy đủ mã đăng nhập và mật khẩu!');
-    return;
-  }
+  if (!maHS || !matKhau) { alert('Vui lòng nhập đầy đủ mã đăng nhập và mật khẩu!'); return; }
   const res = await callApi({ action: 'login', maHS, matKhau }, '🔐 Đang xác thực tài khoản...');
-  if (!res.ok) {
-    alert(res.msg);
-    return;
-  }
+  if (!res.ok) { alert(res.msg); return; }
   CURRENT_USER = res.user;
   localStorage.setItem('QLHS_USER', JSON.stringify(CURRENT_USER));
   khoiDongSauDangNhap();
@@ -763,7 +699,6 @@ function khoiDongSauDangNhap() {
     nav.innerHTML = `<button class="pill-btn active" onclick="chuyenPhanHe('viewHocSinh', this)">🎒 Học Sinh Tự Học &amp; Rèn Luyện</button>`;
     chuyenPhanHe('viewHocSinh');
   }
-
   taiDuLieuHeThong();
 }
 
@@ -788,14 +723,10 @@ async function taiDuLieuHeThong() {
   const isoDate = document.getElementById('selNgayXem').value;
   const tuan = document.getElementById('selTuanXem').value;
   const res = await callApi({ action: 'getInitData', isoDate, tuan }, '🔄 Đang tải dữ liệu lớp...');
-  if (!res.ok) {
-    alert(res.msg);
-    return;
-  }
+  if (!res.ok) { alert(res.msg); return; }
   APP_DATA = res;
   if (!isoDate) document.getElementById('selNgayXem').value = res.selDateInfo.isoDate;
   document.getElementById('lblNgayTuan').textContent = `${res.selDateInfo.thu} - ${res.selDateInfo.ngay} (Tuần ${res.selTuan})`;
-
   renderGVCN();
   renderCanBoLop();
   renderHocSinh();
@@ -804,19 +735,13 @@ async function taiDuLieuHeThong() {
 function renderLinks(linkStr) {
   const links = String(linkStr || '').split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
   if (links.length === 0) return '<span style="color:#94a3b8;">Không có tệp</span>';
-  if (links.length === 1) {
-    return `<a href="${links[0]}" target="_blank" style="color:var(--primary); font-weight:600;">📄 Xem tệp</a>`;
-  }
-  return links.map((u, i) =>
-    `<a href="${u}" target="_blank" style="display:inline-block; margin:2px 4px 2px 0; padding:2px 7px; background:var(--primary-light); color:var(--primary); border-radius:4px; font-size:12px; font-weight:600; text-decoration:none;">Trang ${i + 1}</a>`
-  ).join('');
+  if (links.length === 1) return `<a href="${links[0]}" target="_blank" style="color:var(--primary); font-weight:600;">📄 Xem tệp</a>`;
+  return links.map((u, i) => `<a href="${u}" target="_blank" style="display:inline-block; margin:2px 4px 2px 0; padding:2px 7px; background:var(--primary-light); color:var(--primary); border-radius:4px; font-size:12px; font-weight:600; text-decoration:none;">Trang ${i + 1}</a>`).join('');
 }
 
-// ===== RENDER PHÂN HỆ GVCN =====
 function renderGVCN() {
   if (CURRENT_USER.vaiTro !== 'GVCN' || !APP_DATA) return;
 
-  // 1. Bảng Vàng tuần
   document.getElementById('tbodyBangVang').innerHTML = (APP_DATA.bangVang || []).map((hs, i) => `
     <tr>
       <td><b>#${i + 1}</b></td>
@@ -827,10 +752,8 @@ function renderGVCN() {
       <td style="color:var(--success); font-weight:700;">+${hs.tongCong}đ</td>
       <td style="color:var(--danger); font-weight:700;">-${hs.tongTru}đ</td>
       <td style="font-size:15px; font-weight:800; color:var(--primary);">${hs.tongTuan}đ</td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
 
-  // 2. Tổng hợp năm học
   document.getElementById('tbodyTongHopNam').innerHTML = (APP_DATA.tongHopNam || []).map((hs, i) => `
     <tr>
       <td><b>#${i + 1}</b></td>
@@ -839,14 +762,11 @@ function renderGVCN() {
       <td>${hs.hk1}đ</td>
       <td>${hs.hk2}đ</td>
       <td style="font-weight:800; color:var(--primary);">${hs.caNam}đ</td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
 
-  // 3. Dropdown học sinh & Nhật ký tuần
   capNhatDanhSachHSNeNep();
   document.getElementById('tbodyNhatKyTuanGVCN').innerHTML = (APP_DATA.nhatKyTuan || [])
-    .filter(l => l.maHS !== 'CHOT_TUAN')
-    .slice().reverse()
+    .filter(l => l.maHS !== 'CHOT_TUAN').slice().reverse()
     .map(l => `
       <tr>
         <td>${l.ngay} (${l.thu})</td>
@@ -855,10 +775,8 @@ function renderGVCN() {
         <td>${l.lyDo}</td>
         <td>${l.cong > 0 ? `<span class="badge b-ok">+${l.cong}đ</span>` : `<span class="badge b-err">-${l.tru}đ</span>`}</td>
         <td style="font-size:12.5px; color:var(--muted);">${l.nguoiCham || ''}</td>
-      </tr>
-    `).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Tuần này chưa có ghi nhận nào.</td></tr>';
+      </tr>`).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Tuần này chưa có ghi nhận nào.</td></tr>';
 
-  // 4. Cảnh báo AI & Khiếu nại
   const canhBaos = APP_DATA.baiNopBaoCao || [];
   const khieuNais = (APP_DATA.nhatKyTuan || []).filter(l => l.trangThaiKN === 'Đang khiếu nại');
   document.getElementById('badgeCanhBaoCount').textContent = canhBaos.length + khieuNais.length;
@@ -867,57 +785,38 @@ function renderGVCN() {
     ? '<p style="color:var(--muted);">Không có bài nộp nào bị AI cảnh báo gian lận.</p>'
     : canhBaos.map(b => {
       const hs = APP_DATA.dsLop.find(x => x.maHS === b.maHS);
-      return `
-        <div style="border:1px solid #fecaca; background:#fef2f2; border-radius:10px; padding:12px; margin-bottom:10px;">
-          <div style="font-weight:700; color:var(--danger);">⚠️ ${hs ? hs.hoTen : b.maHS} (Tổ ${hs ? hs.to : '?'}) — Môn: ${b.monHoc} (${b.ngay})</div>
-          <div style="margin:4px 0; font-size:13.5px;"><b>Lý do AI báo cáo:</b> ${b.trangThai.replace('Báo cáo GVCN:', '')}</div>
-          <div style="margin:6px 0;">Minh chứng: ${renderLinks(b.linkFile)}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-            <button class="btn btn-danger" onclick="gvcnQuyetDinhBai('${b.id}', 'xacnhan_loai')">🚫 Chốt loại bài &amp; Trừ 2đ</button>
-            <button class="btn btn-success" onclick="gvcnQuyetDinhBai('${b.id}', 'khoiphuc')">✅ Khôi phục bài hợp lệ</button>
-          </div>
-        </div>`;
+      return `<div style="border:1px solid #fecaca; background:#fef2f2; border-radius:10px; padding:12px; margin-bottom:10px;">
+        <div style="font-weight:700; color:var(--danger);">⚠️ ${hs ? hs.hoTen : b.maHS} (Tổ ${hs ? hs.to : '?'}) — Môn: ${b.monHoc} (${b.ngay})</div>
+        <div style="margin:4px 0; font-size:13.5px;"><b>Lý do AI báo cáo:</b> ${b.trangThai.replace('Báo cáo GVCN:', '')}</div>
+        <div style="margin:6px 0;">Minh chứng: ${renderLinks(b.linkFile)}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn btn-danger" onclick="gvcnQuyetDinhBai('${b.id}', 'xacnhan_loai')">🚫 Chốt loại bài &amp; Trừ 2đ</button>
+          <button class="btn btn-success" onclick="gvcnQuyetDinhBai('${b.id}', 'khoiphuc')">✅ Khôi phục bài hợp lệ</button>
+        </div>
+      </div>`;
     }).join('');
 
   document.getElementById('boxDanhSachKhieuNai').innerHTML = khieuNais.length === 0
     ? '<p style="color:var(--muted);">Không có khiếu nại nào đang chờ xử lý.</p>'
-    : khieuNais.map(k => `
-      <div style="border:1px solid #fde68a; background:#fffbeb; border-radius:10px; padding:12px; margin-bottom:10px;">
-        <div><b>${k.hoTen}</b> (${k.ngay}) — ${k.lyDo} (Cộng: ${k.cong}đ / Trừ: ${k.tru}đ)</div>
-        <div style="margin:4px 0; color:var(--warn);"><b>Nội dung khiếu nại:</b> ${k.noiDungKN}</div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-          <button class="btn btn-success" onclick="gvcnGiaiQuyetKN('${k.id}', 'sua')">✅ Xóa điểm trừ (Chấm lại 0đ)</button>
-          <button class="btn btn-outline" onclick="gvcnGiaiQuyetKN('${k.id}', 'giunguyen')">🔒 Giữ nguyên kết quả</button>
-        </div>
+    : khieuNais.map(k => `<div style="border:1px solid #fde68a; background:#fffbeb; border-radius:10px; padding:12px; margin-bottom:10px;">
+      <div><b>${k.hoTen}</b> (${k.ngay}) — ${k.lyDo} (Cộng: ${k.cong}đ / Trừ: ${k.tru}đ)</div>
+      <div style="margin:4px 0; color:var(--warn);"><b>Nội dung khiếu nại:</b> ${k.noiDungKN}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <button class="btn btn-success" onclick="gvcnGiaiQuyetKN('${k.id}', 'sua')">✅ Xóa điểm trừ (Chấm lại 0đ)</button>
+        <button class="btn btn-outline" onclick="gvcnGiaiQuyetKN('${k.id}', 'giunguyen')">🔒 Giữ nguyên kết quả</button>
       </div>
-    `).join('');
+    </div>`).join('');
 
-  // 5. Kho Ý tưởng sáng tạo & Đọc sách
   document.getElementById('tbodySangTaoGVCN').innerHTML = (APP_DATA.baiSangTao || []).slice().reverse().map(b => {
     const hs = APP_DATA.dsLop.find(x => x.maHS === b.maHS);
-    return `<tr>
-      <td>${b.ngay} (T${b.tuan})</td>
-      <td><b>${hs ? hs.hoTen : b.maHS}</b></td>
-      <td>${b.monHoc}</td>
-      <td style="max-width:320px;">${b.tomTatAI || ''}</td>
-      <td>${renderLinks(b.linkFile)}</td>
-      <td><span class="badge b-ok">${b.trangThai}</span></td>
-    </tr>`;
+    return `<tr><td>${b.ngay} (T${b.tuan})</td><td><b>${hs ? hs.hoTen : b.maHS}</b></td><td>${b.monHoc}</td><td style="max-width:320px;">${b.tomTatAI || ''}</td><td>${renderLinks(b.linkFile)}</td><td><span class="badge b-ok">${b.trangThai}</span></td></tr>`;
   }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Chưa có ý tưởng sáng tạo nào.</td></tr>';
 
   document.getElementById('tbodyDocSachGVCN').innerHTML = (APP_DATA.baiDocSach || []).slice().reverse().map(b => {
     const hs = APP_DATA.dsLop.find(x => x.maHS === b.maHS);
-    return `<tr>
-      <td>${b.ngay} (T${b.tuan})</td>
-      <td><b>${hs ? hs.hoTen : b.maHS}</b></td>
-      <td>${b.monHoc}</td>
-      <td style="max-width:320px;">${b.tomTatAI || ''}</td>
-      <td>${renderLinks(b.linkFile)}</td>
-      <td><span class="badge b-ok">${b.trangThai}</span></td>
-    </tr>`;
+    return `<tr><td>${b.ngay} (T${b.tuan})</td><td><b>${hs ? hs.hoTen : b.maHS}</b></td><td>${b.monHoc}</td><td style="max-width:320px;">${b.tomTatAI || ''}</td><td>${renderLinks(b.linkFile)}</td><td><span class="badge b-ok">${b.trangThai}</span></td></tr>`;
   }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Chưa có bài đọc sách nào.</td></tr>';
 
-  // 6. Phân quyền Cán bộ lớp
   document.getElementById('tbodyPhanQuyenHS').innerHTML = (APP_DATA.dsLop || []).map(hs => `
     <tr>
       <td>${hs.maHS}</td>
@@ -925,13 +824,10 @@ function renderGVCN() {
       <td>Tổ ${hs.to}</td>
       <td><span class="badge ${hs.vaiTro === 'CanBoLop' ? 'b-info' : 'b-ok'}">${hs.vaiTro === 'CanBoLop' ? 'Cán bộ lớp' : 'Học sinh'}</span></td>
       <td>${hs.chucVu || 'Thành viên'}</td>
-      <td>
-        ${hs.vaiTro === 'CanBoLop'
-          ? `<button class="btn btn-outline" onclick="doiQuyenHS('${hs.maHS}', 'HocSinh', 'Thành viên')">Hạ về Học sinh</button>`
-          : `<button class="btn btn-primary" onclick="doiQuyenHS('${hs.maHS}', 'CanBoLop', 'Cán bộ lớp')">Cấp quyền Giao bài</button>`}
-      </td>
-    </tr>
-  `).join('');
+      <td>${hs.vaiTro === 'CanBoLop'
+        ? `<button class="btn btn-outline" onclick="doiQuyenHS('${hs.maHS}', 'HocSinh', 'Thành viên')">Hạ về Học sinh</button>`
+        : `<button class="btn btn-primary" onclick="doiQuyenHS('${hs.maHS}', 'CanBoLop', 'Cán bộ lớp')">Cấp quyền Giao bài</button>`}</td>
+    </tr>`).join('');
 }
 
 function capNhatDanhSachHSNeNep() {
@@ -973,10 +869,7 @@ async function luuChamDiemThuCong() {
 async function xuLyQuetNhieuAnhNeNep() {
   const input = document.getElementById('inputAnhNeNepGVCN');
   const box = document.getElementById('ketQuaQuetAnhBox');
-  if (!input.files || input.files.length === 0) {
-    alert('Cô vui lòng chọn ít nhất 1 ảnh ghi chép nề nếp của các tổ!');
-    return;
-  }
+  if (!input.files || input.files.length === 0) { alert('Cô vui lòng chọn ít nhất 1 ảnh ghi chép nề nếp của các tổ!'); return; }
   const files = Array.from(input.files);
   const daCapNhat = [];
   const canDoiSoat = [];
@@ -1005,25 +898,18 @@ async function xuLyQuetNhieuAnhNeNep() {
   }
   setLoading(false);
 
-  let html = `<div style="padding:12px; background:var(--success-bg); color:var(--success); border-radius:8px; font-weight:700;">
-    ✅ Hoàn tất quét ${files.length} ảnh! Hệ thống đã tự động cộng/trừ điểm cho ${daCapNhat.length} lượt học sinh.
-  </div>`;
-
+  let html = `<div style="padding:12px; background:var(--success-bg); color:var(--success); border-radius:8px; font-weight:700;">✅ Hoàn tất quét ${files.length} ảnh! Hệ thống đã tự động cộng/trừ điểm cho ${daCapNhat.length} lượt học sinh.</div>`;
   if (canDoiSoat.length > 0) {
     const opts = APP_DATA.dsLop.map(h => `<option value="${h.maHS}">Tổ ${h.to} - ${h.hoTen}</option>`).join('');
     html += `<div style="margin-top:10px; padding:12px; background:var(--warn-bg); border:1px solid #f59e0b; border-radius:8px;">
       <div style="font-weight:700; color:var(--warn); margin-bottom:6px;">⚠️ Có ${canDoiSoat.length} dòng ghi tên viết tắt/mờ chưa khớp (cô chọn đúng em để lưu):</div>
-      ${canDoiSoat.map((err, idx) => `
-        <div id="rowDoiSoat_${idx}" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px;">
-          <span>Ghi trên ảnh: <b>"${err.tenGocTrenAnh}"</b> (${err.ngay} • ${err.lyDo} • ${err.loai === 'Cong' ? '+' : '-'}${err.soDiem}đ)</span>
-          <select id="selDoiSoat_${idx}" style="width:auto; padding:5px 8px;">
-            <option value="">-- Chọn học sinh --</option>${opts}
-          </select>
-          <button class="btn btn-primary" style="padding:5px 12px;" onclick="luuDongMo(${idx}, '${err.ngay}', '${err.mang}', '${err.loai}', ${err.soDiem}, '${err.lyDo.replace(/'/g, "\\'")}')">Lưu</button>
-        </div>`).join('')}
+      ${canDoiSoat.map((err, idx) => `<div id="rowDoiSoat_${idx}" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px;">
+        <span>Ghi trên ảnh: <b>"${err.tenGocTrenAnh}"</b> (${err.ngay} • ${err.lyDo} • ${err.loai === 'Cong' ? '+' : '-'}${err.soDiem}đ)</span>
+        <select id="selDoiSoat_${idx}" style="width:auto; padding:5px 8px;"><option value="">-- Chọn học sinh --</option>${opts}</select>
+        <button class="btn btn-primary" style="padding:5px 12px;" onclick="luuDongMo(${idx}, '${err.ngay}', '${err.mang}', '${err.loai}', ${err.soDiem}, '${err.lyDo.replace(/'/g, "\\'")}')">Lưu</button>
+      </div>`).join('')}
     </div>`;
   }
-
   box.innerHTML = html;
   input.value = '';
   taiDuLieuHeThong();
@@ -1034,10 +920,7 @@ async function luuDongMo(idx, ngay, mang, loai, soDiem, lyDo) {
   if (!maHS) { alert('Cô vui lòng chọn học sinh!'); return; }
   const res = await callApi({ action: 'xacNhanDongLoiNeNep', maHS, ngay, mang, loai, soDiem, lyDo }, '💾 Đang lưu...');
   alert(res.msg);
-  if (res.ok) {
-    document.getElementById('rowDoiSoat_' + idx).remove();
-    taiDuLieuHeThong();
-  }
+  if (res.ok) { document.getElementById('rowDoiSoat_' + idx).remove(); taiDuLieuHeThong(); }
 }
 
 async function chotTuanKhongViPham() {
@@ -1072,7 +955,6 @@ async function doiQuyenHS(maHS, vaiTroMoi, chucVuMoi) {
   if (res.ok) taiDuLieuHeThong();
 }
 
-// ===== RENDER PHÂN HỆ CÁN BỘ LỚP =====
 function renderCanBoLop() {
   if (!APP_DATA) return;
   const daChon = APP_DATA.lichNgay?.monHoc || [];
@@ -1080,8 +962,7 @@ function renderCanBoLop() {
     <label class="mon-item">
       <input type="checkbox" name="chkMonGiao" value="${mon}" ${daChon.includes(mon) ? 'checked' : ''}>
       <span>${mon}</span>
-    </label>
-  `).join('');
+    </label>`).join('');
 }
 
 async function luuLichGiaoBaiNgay() {
@@ -1096,7 +977,6 @@ async function luuLichGiaoBaiNgay() {
   if (res.ok) taiDuLieuHeThong();
 }
 
-// ===== RENDER PHÂN HỆ HỌC SINH =====
 function renderHocSinh() {
   if (!APP_DATA) return;
   capNhatFormNopBaiHS();
@@ -1109,8 +989,7 @@ function renderHocSinh() {
       <td><b>${b.monHoc}</b></td>
       <td>${renderLinks(b.linkFile)}</td>
       <td><span class="badge ${b.trangThai.startsWith('Báo cáo') ? 'b-warn' : 'b-ok'}">${b.trangThai}</span></td>
-    </tr>
-  `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Tuần này em chưa nộp bài nào.</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Tuần này em chưa nộp bài nào.</td></tr>';
 
   const myRank = (APP_DATA.bangVang || []).find(x => x.maHS === CURRENT_USER.maHS);
   document.getElementById('hsDiemTuanLabel').textContent = myRank ? `${myRank.tongTuan}đ (Hạng #${APP_DATA.bangVang.indexOf(myRank) + 1})` : '120đ';
@@ -1123,13 +1002,10 @@ function renderHocSinh() {
       <td>${l.lyDo}</td>
       <td style="color:var(--success); font-weight:700;">${l.cong > 0 ? '+' + l.cong : '-'}</td>
       <td style="color:var(--danger); font-weight:700;">${l.tru > 0 ? '-' + l.tru : '-'}</td>
-      <td>
-        ${l.tru > 0 && l.trangThaiKN === 'Bình thường'
-          ? `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="hsGuiKhieuNai('${l.id}')">📩 Khiếu nại</button>`
-          : `<span class="badge b-info">${l.trangThaiKN}</span>`}
-      </td>
-    </tr>
-  `).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Tuần này em chưa có phát sinh cộng/trừ điểm.</td></tr>';
+      <td>${l.tru > 0 && l.trangThaiKN === 'Bình thường'
+        ? `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="hsGuiKhieuNai('${l.id}')">📩 Khiếu nại</button>`
+        : `<span class="badge b-info">${l.trangThaiKN}</span>`}</td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Tuần này em chưa có phát sinh cộng/trừ điểm.</td></tr>';
 }
 
 function capNhatFormNopBaiHS() {
@@ -1140,17 +1016,9 @@ function capNhatFormNopBaiHS() {
     const list = lichHomNay.length > 0 ? lichHomNay : DS_MON_HOC;
     selMon.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join('');
   } else if (loai === 'DocSach') {
-    selMon.innerHTML = `
-      <option value="Sách Kỹ năng sống">Sách Kỹ năng sống</option>
-      <option value="Sách Văn học / Lịch sử">Sách Văn học / Lịch sử</option>
-      <option value="Sách Khoa học / Khám phá">Sách Khoa học / Khám phá</option>
-    `;
+    selMon.innerHTML = `<option value="Sách Kỹ năng sống">Sách Kỹ năng sống</option><option value="Sách Văn học / Lịch sử">Sách Văn học / Lịch sử</option><option value="Sách Khoa học / Khám phá">Sách Khoa học / Khám phá</option>`;
   } else if (loai === 'SangTao') {
-    selMon.innerHTML = `
-      <option value="Phương pháp học tập hay">Phương pháp học tập hay</option>
-      <option value="Sản phẩm STEM / Khoa học">Sản phẩm STEM / Khoa học</option>
-      <option value="Sáng kiến xây dựng lớp học">Sáng kiến xây dựng lớp học</option>
-    `;
+    selMon.innerHTML = `<option value="Phương pháp học tập hay">Phương pháp học tập hay</option><option value="Sản phẩm STEM / Khoa học">Sản phẩm STEM / Khoa học</option><option value="Sáng kiến xây dựng lớp học">Sáng kiến xây dựng lớp học</option>`;
   } else {
     selMon.innerHTML = DS_MON_HOC.map(m => `<option value="${m}">${m}</option>`).join('');
   }
@@ -1160,11 +1028,7 @@ function hienThiPreviewTepHS() {
   const input = document.getElementById('hsFilesInput');
   const box = document.getElementById('hsPreviewFiles');
   const files = Array.from(input.files || []);
-  if (files.length === 0) {
-    box.innerHTML = '';
-    return;
-  }
-  box.innerHTML = `<b>Đã chọn ${files.length} tệp:</b> ` + files.map((f, i) => `Trang ${i + 1} (${f.name})`).join(' • ');
+  box.innerHTML = files.length === 0 ? '' : `<b>Đã chọn ${files.length} tệp:</b> ` + files.map((f, i) => `Trang ${i + 1} (${f.name})`).join(' • ');
 }
 
 async function hocSinhGuiBai() {
@@ -1174,42 +1038,22 @@ async function hocSinhGuiBai() {
   const input = document.getElementById('hsFilesInput');
   const rawFiles = Array.from(input.files || []);
 
-  if (rawFiles.length === 0 && !linkText) {
-    alert('Em vui lòng chọn ít nhất 1 ảnh/tệp ghi âm hoặc nhập nội dung!');
-    return;
-  }
-  if (rawFiles.length > 8) {
-    alert('Em chỉ chọn tối đa 8 tệp/trang ảnh cho mỗi lần nộp!');
-    return;
-  }
+  if (rawFiles.length === 0 && !linkText) { alert('Em vui lòng chọn ít nhất 1 ảnh/tệp ghi âm hoặc nhập nội dung!'); return; }
+  if (rawFiles.length > 8) { alert('Em chỉ chọn tối đa 8 tệp/trang ảnh cho mỗi lần nộp!'); return; }
 
   setLoading(true, '🤖 AI đang đọc tất cả các trang và chấm duyệt tự động...');
   const filesPayload = await Promise.all(rawFiles.map(file => new Promise((resolve, reject) => {
     const r = new FileReader();
-    r.onload = e => resolve({
-      fileData: e.target.result.split(',')[1],
-      fileName: file.name,
-      mimeType: file.type || 'application/octet-stream'
-    });
+    r.onload = e => resolve({ fileData: e.target.result.split(',')[1], fileName: file.name, mimeType: file.type || 'application/octet-stream' });
     r.onerror = reject;
     r.readAsDataURL(file);
   })));
 
-  const res = await callApi({
-    action: 'nopBai',
-    maHS: CURRENT_USER.maHS,
-    loaiBai,
-    monHoc,
-    linkText,
-    files: filesPayload
-  });
+  const res = await callApi({ action: 'nopBai', maHS: CURRENT_USER.maHS, loaiBai, monHoc, linkText, files: filesPayload });
   setLoading(false);
 
   const box = document.getElementById('hsKetQuaNopBox');
-  box.innerHTML = `<div style="padding:12px; border-radius:8px; font-weight:600; background:${res.ok ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${res.ok ? 'var(--success)' : 'var(--danger)'};">
-    ${res.msg}
-  </div>`;
-
+  box.innerHTML = `<div style="padding:12px; border-radius:8px; font-weight:600; background:${res.ok ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${res.ok ? 'var(--success)' : 'var(--danger)'};">${res.msg}</div>`;
   if (res.ok) {
     input.value = '';
     document.getElementById('hsPreviewFiles').innerHTML = '';
