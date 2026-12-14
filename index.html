@@ -671,10 +671,8 @@
 </main>
 
 <script>
-// =========================================================================
-// DÁN LINK WEB APP (/exec) TỪ GOOGLE APPS SCRIPT CỦA CÔ VÀO DÒNG DƯỚI ĐÂY:
-const API_URL = "DAN_LINK_WEB_APP_CUA_CO_VAO_DAY";
-// =========================================================================
+// ĐÃ GẮN CỐ ĐỊNH LINK WEB APP (/exec) CỦA CÔ:
+const API_URL = "https://script.google.com/macros/s/AKfycbyf6PYckF6JUnU5IxvjwTlJdPxLyWoQ-jegpWhKPpFKTeexmr80A8f55TLRC-mXMs5V/exec";
 
 const DS_MON_HOC = [
   'Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lí', 'Hóa học', 'Sinh học',
@@ -692,10 +690,6 @@ function setLoading(show, msg) {
 }
 
 async function callApi(payload, loadingMsg) {
-  if (!API_URL || !API_URL.startsWith('http')) {
-    alert('Hệ thống chưa được gắn link Web App (/exec) trong mã nguồn!');
-    return { ok: false, msg: 'Chưa cấu hình API_URL' };
-  }
   if (loadingMsg) setLoading(true, loadingMsg);
   try {
     const resp = await fetch(API_URL, {
@@ -718,7 +712,7 @@ window.addEventListener('DOMContentLoaded', () => {
     selTuan.innerHTML += `<option value="${w}">Tuần ${w}</option>`;
   }
 
-  if (CURRENT_USER && API_URL.startsWith('http')) {
+  if (CURRENT_USER) {
     khoiDongSauDangNhap();
   }
 });
@@ -1073,164 +1067,4 @@ async function gvcnGiaiQuyetKN(idLog, hanhDong) {
 }
 
 async function doiQuyenHS(maHS, vaiTroMoi, chucVuMoi) {
-  const res = await callApi({ action: 'phanQuyenHS', maHS, vaiTroMoi, chucVuMoi }, '🔑 Đang cập nhật quyền...');
-  alert(res.msg);
-  if (res.ok) taiDuLieuHeThong();
-}
-
-// ===== RENDER PHÂN HỆ CÁN BỘ LỚP =====
-function renderCanBoLop() {
-  if (!APP_DATA) return;
-  const daChon = APP_DATA.lichNgay?.monHoc || [];
-  document.getElementById('gridMonHocGiaoBai').innerHTML = DS_MON_HOC.map(mon => `
-    <label class="mon-item">
-      <input type="checkbox" name="chkMonGiao" value="${mon}" ${daChon.includes(mon) ? 'checked' : ''}>
-      <span>${mon}</span>
-    </label>
-  `).join('');
-}
-
-async function luuLichGiaoBaiNgay() {
-  const monHoc = Array.from(document.querySelectorAll('input[name="chkMonGiao"]:checked')).map(el => el.value);
-  const res = await callApi({
-    action: 'giaoBai',
-    isoDate: document.getElementById('selNgayXem').value,
-    monHoc,
-    nguoiTao: CURRENT_USER.hoTen
-  }, '💾 Đang lưu lịch giao bài...');
-  alert(res.msg);
-  if (res.ok) taiDuLieuHeThong();
-}
-
-// ===== RENDER PHÂN HỆ HỌC SINH =====
-function renderHocSinh() {
-  if (!APP_DATA) return;
-  capNhatFormNopBaiHS();
-
-  const myBais = (APP_DATA.baiNopTuan || []).filter(b => b.maHS === CURRENT_USER.maHS);
-  document.getElementById('tbodyBaiNopCuaHS').innerHTML = myBais.slice().reverse().map(b => `
-    <tr>
-      <td>${b.ngay}</td>
-      <td>${b.loaiBai}</td>
-      <td><b>${b.monHoc}</b></td>
-      <td>${renderLinks(b.linkFile)}</td>
-      <td><span class="badge ${b.trangThai.startsWith('Báo cáo') ? 'b-warn' : 'b-ok'}">${b.trangThai}</span></td>
-    </tr>
-  `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Tuần này em chưa nộp bài nào.</td></tr>';
-
-  const myRank = (APP_DATA.bangVang || []).find(x => x.maHS === CURRENT_USER.maHS);
-  document.getElementById('hsDiemTuanLabel').textContent = myRank ? `${myRank.tongTuan}đ (Hạng #${APP_DATA.bangVang.indexOf(myRank) + 1})` : '120đ';
-
-  const myLogs = (APP_DATA.nhatKyTuan || []).filter(l => l.maHS === CURRENT_USER.maHS);
-  document.getElementById('tbodyDiemCaNhanHS').innerHTML = myLogs.slice().reverse().map(l => `
-    <tr>
-      <td>${l.ngay}</td>
-      <td>${l.mang === 'HocTap' ? 'Học tập' : 'Nề nếp'}</td>
-      <td>${l.lyDo}</td>
-      <td style="color:var(--success); font-weight:700;">${l.cong > 0 ? '+' + l.cong : '-'}</td>
-      <td style="color:var(--danger); font-weight:700;">${l.tru > 0 ? '-' + l.tru : '-'}</td>
-      <td>
-        ${l.tru > 0 && l.trangThaiKN === 'Bình thường'
-          ? `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="hsGuiKhieuNai('${l.id}')">📩 Khiếu nại</button>`
-          : `<span class="badge b-info">${l.trangThaiKN}</span>`}
-      </td>
-    </tr>
-  `).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Tuần này em chưa có phát sinh cộng/trừ điểm.</td></tr>';
-}
-
-function capNhatFormNopBaiHS() {
-  const loai = document.getElementById('hsLoaiBai').value;
-  const selMon = document.getElementById('hsMonHoc');
-  if (loai === 'BTVN') {
-    const lichHomNay = APP_DATA?.lichHomNay?.monHoc || [];
-    const list = lichHomNay.length > 0 ? lichHomNay : DS_MON_HOC;
-    selMon.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join('');
-  } else if (loai === 'DocSach') {
-    selMon.innerHTML = `
-      <option value="Sách Kỹ năng sống">Sách Kỹ năng sống</option>
-      <option value="Sách Văn học / Lịch sử">Sách Văn học / Lịch sử</option>
-      <option value="Sách Khoa học / Khám phá">Sách Khoa học / Khám phá</option>
-    `;
-  } else if (loai === 'SangTao') {
-    selMon.innerHTML = `
-      <option value="Phương pháp học tập hay">Phương pháp học tập hay</option>
-      <option value="Sản phẩm STEM / Khoa học">Sản phẩm STEM / Khoa học</option>
-      <option value="Sáng kiến xây dựng lớp học">Sáng kiến xây dựng lớp học</option>
-    `;
-  } else {
-    selMon.innerHTML = DS_MON_HOC.map(m => `<option value="${m}">${m}</option>`).join('');
-  }
-}
-
-function hienThiPreviewTepHS() {
-  const input = document.getElementById('hsFilesInput');
-  const box = document.getElementById('hsPreviewFiles');
-  const files = Array.from(input.files || []);
-  if (files.length === 0) {
-    box.innerHTML = '';
-    return;
-  }
-  box.innerHTML = `<b>Đã chọn ${files.length} tệp:</b> ` + files.map((f, i) => `Trang ${i + 1} (${f.name})`).join(' • ');
-}
-
-async function hocSinhGuiBai() {
-  const loaiBai = document.getElementById('hsLoaiBai').value;
-  const monHoc = document.getElementById('hsMonHoc').value;
-  const linkText = document.getElementById('hsGhiChuBai').value.trim();
-  const input = document.getElementById('hsFilesInput');
-  const rawFiles = Array.from(input.files || []);
-
-  if (rawFiles.length === 0 && !linkText) {
-    alert('Em vui lòng chọn ít nhất 1 ảnh/tệp ghi âm hoặc nhập nội dung!');
-    return;
-  }
-  if (rawFiles.length > 8) {
-    alert('Em chỉ chọn tối đa 8 tệp/trang ảnh cho mỗi lần nộp!');
-    return;
-  }
-
-  setLoading(true, '🤖 AI đang đọc tất cả các trang và chấm duyệt tự động...');
-  const filesPayload = await Promise.all(rawFiles.map(file => new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = e => resolve({
-      fileData: e.target.result.split(',')[1],
-      fileName: file.name,
-      mimeType: file.type || 'application/octet-stream'
-    });
-    r.onerror = reject;
-    r.readAsDataURL(file);
-  })));
-
-  const res = await callApi({
-    action: 'nopBai',
-    maHS: CURRENT_USER.maHS,
-    loaiBai,
-    monHoc,
-    linkText,
-    files: filesPayload
-  });
-  setLoading(false);
-
-  const box = document.getElementById('hsKetQuaNopBox');
-  box.innerHTML = `<div style="padding:12px; border-radius:8px; font-weight:600; background:${res.ok ? 'var(--success-bg)' : 'var(--danger-bg)'}; color:${res.ok ? 'var(--success)' : 'var(--danger)'};">
-    ${res.msg}
-  </div>`;
-
-  if (res.ok) {
-    input.value = '';
-    document.getElementById('hsPreviewFiles').innerHTML = '';
-    document.getElementById('hsGhiChuBai').value = '';
-    taiDuLieuHeThong();
-  }
-}
-
-async function hsGuiKhieuNai(idLog) {
-  const noiDungKN = prompt('Em hãy nhập lý do khiếu nại để gửi tới Giáo viên chủ nhiệm:');
-  if (!noiDungKN || !noiDungKN.trim()) return;
-  const res = await callApi({ action: 'guiKhieuNai', idLog, noiDungKN: noiDungKN.trim() }, '📩 Đang gửi khiếu nại...');
-  alert(res.msg);
-  if (res.ok) taiDuLieuHeThong();
-}
-</script>
-</body>
-</html>
+  const res = await callApi({ action: 'phanQuyenHS', maHS, vaiTroMoi, chucVuMoi }, '🔑 Đang cập nhật
